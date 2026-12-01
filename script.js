@@ -1,0 +1,173 @@
+(function () {
+  "use strict";
+
+  var dialogs = Array.prototype.slice.call(document.querySelectorAll("dialog"));
+  var menuDialog = document.getElementById("menu-dialog");
+  var burger = document.querySelector("[data-open='menu']");
+  var restoreToggle = document.querySelector("[data-restore-toggle]");
+  var restorePanel = document.getElementById("restore-options");
+
+  /* ---------- Диалоги ---------- */
+
+  function syncScrollLock() {
+    document.body.classList.toggle("is-locked", Boolean(document.querySelector("dialog[open]")));
+  }
+
+  function openDialog(name) {
+    var dialog = document.getElementById(name + "-dialog");
+    if (!dialog) return;
+
+    // Не наслаиваем модальные окна друг на друга
+    dialogs.forEach(function (item) {
+      if (item.open) item.close();
+    });
+
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+
+    if (name === "menu" && burger) {
+      burger.setAttribute("aria-expanded", "true");
+    }
+
+    syncScrollLock();
+  }
+
+  function closeDialog(dialog) {
+    if (!dialog || !dialog.open) return;
+    dialog.close();
+  }
+
+  document.addEventListener("click", function (event) {
+    var opener = event.target.closest("[data-open]");
+    if (opener) {
+      event.preventDefault();
+      openDialog(opener.getAttribute("data-open"));
+      return;
+    }
+
+    var closer = event.target.closest("[data-close]");
+    if (closer) {
+      event.preventDefault();
+      closeDialog(closer.closest("dialog"));
+    }
+  });
+
+  dialogs.forEach(function (dialog) {
+    dialog.addEventListener("click", function (event) {
+      // Клик по подложке (сам <dialog>), а не по контенту
+      if (event.target === dialog) {
+        closeDialog(dialog);
+      }
+    });
+
+    dialog.addEventListener("close", function () {
+      syncScrollLock();
+
+      if (dialog === menuDialog && burger) {
+        burger.setAttribute("aria-expanded", "false");
+      }
+
+      resetDialog(dialog);
+    });
+  });
+
+  menuDialog.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      menuDialog.close();
+    });
+  });
+
+  /* ---------- Уточнение «Восстановить зубы» ---------- */
+
+  function setRestore(open) {
+    if (!restoreToggle || !restorePanel) return;
+    restoreToggle.setAttribute("aria-expanded", String(open));
+    restoreToggle.classList.toggle("is-open", open);
+    restorePanel.hidden = !open;
+  }
+
+  if (restoreToggle && restorePanel) {
+    restoreToggle.addEventListener("click", function () {
+      setRestore(restoreToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", function (event) {
+      if (restorePanel.hidden) return;
+      if (event.target.closest(".needs__panel")) return;
+      setRestore(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || restorePanel.hidden) return;
+      setRestore(false);
+      restoreToggle.focus();
+    });
+  }
+
+  /* ---------- Формы ---------- */
+
+  function resetDialog(dialog) {
+    var form = dialog.querySelector("form");
+    var success = dialog.querySelector(".dialog__success");
+    if (!form || !success) return;
+
+    form.reset();
+    form.hidden = false;
+    success.hidden = true;
+
+    var lead = dialog.querySelector(".dialog__lead");
+    if (lead) lead.hidden = false;
+
+    var phone = form.querySelector("input[type='tel']");
+    if (phone) phone.setCustomValidity("");
+  }
+
+  function normalizePhone(value) {
+    return value.replace(/[^\d]/g, "");
+  }
+
+  ["booking-form", "callback-form"].forEach(function (id) {
+    var form = document.getElementById(id);
+    if (!form) return;
+
+    var phone = form.querySelector("input[type='tel']");
+    var success = form.parentElement.querySelector(".dialog__success");
+
+    if (phone) {
+      phone.addEventListener("input", function () {
+        phone.setCustomValidity("");
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (phone) {
+        var digits = normalizePhone(phone.value);
+        phone.setCustomValidity(
+          digits.length < 10 || digits.length > 15 ? "Введите телефон в формате +7 (___) ___-__-__" : ""
+        );
+      }
+
+      if (!form.reportValidity()) return;
+
+      form.hidden = true;
+      if (success) success.hidden = false;
+      var lead = form.parentElement.querySelector(".dialog__lead");
+      if (lead) lead.hidden = true;
+
+      var firstAction = success && success.querySelector("button");
+      if (firstAction) firstAction.focus();
+    });
+  });
+
+  /* ---------- Меню на десктопе ---------- */
+
+  var desktop = window.matchMedia("(min-width: 1400px)");
+  desktop.addEventListener("change", function (event) {
+    if (event.matches && menuDialog.open) menuDialog.close();
+  });
+})();

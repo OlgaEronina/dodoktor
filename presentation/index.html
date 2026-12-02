@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ДоДоктор — презентация</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Презентация проекта">
+      <div class="sidebar__head">
+        <p class="sidebar__eyebrow" id="project-subtitle">Дизайн-концепция</p>
+        <h1 class="sidebar__title" id="project-title">ДоДоктор</h1>
+      </div>
+
+      <nav class="catalog" aria-labelledby="catalog-title">
+        <div class="catalog__head">
+          <p class="catalog__title" id="catalog-title">Каталог</p>
+          <span class="catalog__count" id="catalog-count"></span>
+        </div>
+        <ul class="catalog__list" id="catalog-list"></ul>
+      </nav>
+
+      <div class="sidebar__foot">
+        <span>Демонстрация вёрстки</span>
+        <span id="project-year">2026</span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="toolbar" aria-label="Панель управления презентацией">
+        <div class="toolbar__info">
+          <p class="toolbar__label">Текущая страница</p>
+          <h2 class="toolbar__title" id="page-title">—</h2>
+        </div>
+
+        <div class="toolbar__actions">
+          <div class="switch" role="group" aria-label="Режим просмотра">
+            <button class="switch__btn" type="button" data-mode="desktop" aria-pressed="true" aria-label="Компьютер" title="Компьютер">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              <span class="switch__text">Компьютер</span>
+            </button>
+            <button class="switch__btn" type="button" data-mode="mobile" aria-pressed="false" aria-label="Смартфон" title="Смартфон">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                <path d="M11 18h2"></path>
+              </svg>
+              <span class="switch__text">Смартфон</span>
+            </button>
+          </div>
+
+          <button class="icon-btn" type="button" id="reload-btn" aria-label="Обновить страницу" title="Обновить страницу">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <path d="M21 3v6h-6"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage" id="stage" aria-label="Просмотр страницы">
+        <div class="frame-wrap" id="frame-wrap">
+          <iframe class="frame" id="frame" title="Просмотр страницы" loading="eager"></iframe>
+        </div>
+
+        <div class="state state--loading" id="state-loading" role="status" aria-live="polite" hidden>
+          <div class="state__pill">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Загрузка страницы…</span>
+          </div>
+        </div>
+
+        <div class="state" id="state-error" hidden>
+          <div class="state__card" role="alert">
+            <span class="state__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path>
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+              </svg>
+            </span>
+            <h3 class="state__title">Не удалось загрузить страницу</h3>
+            <p class="state__text">Проверьте, что файл страницы доступен, и попробуйте ещё раз.</p>
+            <button class="btn" type="button" id="retry-btn">Повторить</button>
+          </div>
+        </div>
+
+        <div class="state" id="state-unavailable" hidden>
+          <div class="state__card" role="status">
+            <span class="state__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                <path d="m3 3 18 18"></path>
+              </svg>
+            </span>
+            <h3 class="state__title">Мобильная версия в подготовке</h3>
+            <p class="state__text">Для этой страницы пока подготовлена только компьютерная версия.</p>
+            <button class="btn" type="button" id="desktop-btn">Открыть компьютерную версию</button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="presentation.config.js"></script>
+  <script src="presentation.js"></script>
+</body>
+</html>

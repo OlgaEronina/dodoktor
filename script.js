@@ -4,8 +4,6 @@
   var dialogs = Array.prototype.slice.call(document.querySelectorAll("dialog"));
   var menuDialog = document.getElementById("menu-dialog");
   var burger = document.querySelector("[data-open='menu']");
-  var restoreToggle = document.querySelector("[data-restore-toggle]");
-  var restorePanel = document.getElementById("restore-options");
 
   /* ---------- Диалоги ---------- */
 
@@ -80,33 +78,6 @@
     });
   });
 
-  /* ---------- Уточнение «Восстановить зубы» ---------- */
-
-  function setRestore(open) {
-    if (!restoreToggle || !restorePanel) return;
-    restoreToggle.setAttribute("aria-expanded", String(open));
-    restoreToggle.classList.toggle("is-open", open);
-    restorePanel.hidden = !open;
-  }
-
-  if (restoreToggle && restorePanel) {
-    restoreToggle.addEventListener("click", function () {
-      setRestore(restoreToggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    document.addEventListener("click", function (event) {
-      if (restorePanel.hidden) return;
-      if (event.target.closest(".needs__panel")) return;
-      setRestore(false);
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape" || restorePanel.hidden) return;
-      setRestore(false);
-      restoreToggle.focus();
-    });
-  }
-
   /* ---------- Формы ---------- */
 
   function resetDialog(dialog) {
@@ -166,7 +137,7 @@
 
   /* ---------- Меню на десктопе ---------- */
 
-  var desktop = window.matchMedia("(min-width: 1400px)");
+  var desktop = window.matchMedia("(min-width: 1800px)");
   desktop.addEventListener("change", function (event) {
     if (event.matches && menuDialog.open) menuDialog.close();
   });

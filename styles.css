@@ -214,6 +214,17 @@ button:focus-visible {
   opacity: 1;
 }
 
+.header__search--desktop {
+  display: none;
+}
+
+button.header__search {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 /* Поиск: раскрытое состояние (десктоп и лэптоп, ≥1400) */
 
 .header__search-form {
@@ -299,6 +310,14 @@ button:focus-visible {
 }
 
 @media (min-width: 1400px) {
+  .header__search--desktop {
+    display: grid;
+  }
+
+  .header__search--mobile {
+    display: none;
+  }
+
   .header.is-search-open .header__nav-group,
   .header.is-search-open .header__search {
     display: none;

@@ -8,7 +8,7 @@
   /* ---------- Поиск в шапке ---------- */
 
   var header = document.querySelector(".header");
-  var searchLink = document.querySelector(".header__search");
+  var searchToggle = document.querySelector(".header__search--desktop");
   var searchForm = document.getElementById("header-search");
   var searchInput = searchForm ? searchForm.querySelector("input[type='search']") : null;
   var searchClose = searchForm ? searchForm.querySelector("[data-search-close]") : null;
@@ -20,7 +20,7 @@
     header.classList.add("is-search-open");
     searchForm.hidden = false;
 
-    if (searchLink) searchLink.setAttribute("aria-expanded", "true");
+    if (searchToggle) searchToggle.setAttribute("aria-expanded", "true");
 
     if (searchInput) {
       searchInput.focus();
@@ -35,16 +35,13 @@
     header.classList.remove("is-search-open");
     searchForm.hidden = true;
 
-    if (searchLink) searchLink.setAttribute("aria-expanded", "false");
-    if (wasOpen && restoreFocus && searchLink) searchLink.focus();
+    if (searchToggle) searchToggle.setAttribute("aria-expanded", "false");
+    if (wasOpen && restoreFocus && searchToggle) searchToggle.focus();
   }
 
-  if (searchLink) {
-    searchLink.addEventListener("click", function (event) {
-      // На мобильных иконка остаётся обычной ссылкой на поиск сайта
+  if (searchToggle) {
+    searchToggle.addEventListener("click", function () {
       if (!searchBreakpoint.matches) return;
-
-      event.preventDefault();
       openSearch();
     });
   }

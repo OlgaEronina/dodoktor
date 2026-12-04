@@ -186,7 +186,7 @@ a:focus-visible {
 .header {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2vw, 34px);
+  gap: clamp(16px, 1.6vw, 28px);
   min-height: 54px;
 }
 
@@ -204,7 +204,21 @@ a:focus-visible {
 .header__nav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.45vw, 25px);
+  gap: 0;
+  min-width: 0;
+}
+
+.header__nav-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.05vw, 21px);
+}
+
+.header__nav-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 clamp(10px, 0.95vw, 18px);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .header__nav a {
@@ -243,8 +257,37 @@ a:focus-visible {
 .header__aside {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.45vw, 24px);
+  gap: clamp(12px, 1.1vw, 20px);
   margin-left: auto;
+}
+
+.header__search {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid rgba(182, 213, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(182, 213, 255, 0.1);
+  color: var(--white);
+  text-decoration: none;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.header__search svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header__search:hover {
+  border-color: rgba(182, 213, 255, 0.3);
+  background: rgba(182, 213, 255, 0.2);
+}
+
+.header__search:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .header__divider {
@@ -1089,6 +1132,11 @@ a:focus-visible {
   color: #e9f3ff;
 }
 
+.menu__nav-sep {
+  height: 12px;
+  margin: 2px 0;
+}
+
 .menu__footer {
   display: flex;
   align-items: center;
@@ -1145,22 +1193,28 @@ a:focus-visible {
 
 /* ---------- Адаптивность ---------- */
 
+@media (max-width: 1799px) {
+  .header__socials {
+    display: none;
+  }
+}
+
 @media (max-width: 1599px) {
   .shell {
     padding-right: 50px;
     padding-left: 50px;
   }
 
-  .header__nav {
-    gap: 16px;
+  .header__nav-group {
+    gap: 17px;
+  }
+
+  .header__nav-sep {
+    margin: 0 14px;
   }
 
   .header__nav a {
-    font-size: 14.5px;
-  }
-
-  .header__socials {
-    display: none;
+    font-size: 15px;
   }
 
   .header__divider {
@@ -1169,6 +1223,26 @@ a:focus-visible {
 
   .hero__content {
     max-width: 740px;
+  }
+}
+
+@media (max-width: 1499px) {
+  .header__nav-group {
+    gap: 14px;
+  }
+
+  .header__nav-sep {
+    margin: 0 12px;
+  }
+
+  .header__nav a {
+    font-size: 14.5px;
+  }
+
+  .header__cta {
+    height: 48px;
+    padding: 0 20px;
+    font-size: 14.5px;
   }
 }
 
@@ -1521,6 +1595,20 @@ a:focus-visible {
   .need__icon svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+@media (max-width: 349px) {
+  .header {
+    gap: 8px;
+  }
+
+  .header__logo {
+    width: 120px;
+  }
+
+  .header__aside {
+    gap: 8px;
   }
 }
 

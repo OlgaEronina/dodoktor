@@ -30,17 +30,31 @@
         </a>
 
         <nav class="header__nav" aria-label="Основная навигация">
-          <a href="https://dodoktor.com/clinic">О клинике</a>
-          <a href="https://dodoktor.com/our-team">Наша команда</a>
-          <a href="https://dodoktor.com/services">Услуги</a>
-          <a href="https://dodoktor.com/technology">Технологии</a>
-          <a href="https://dodoktor.com/gallery">До и после</a>
-          <a href="https://dodoktor.com/price">Цены</a>
-          <a href="https://dodoktor.com/reviews">Отзывы</a>
-          <a href="https://dodoktor.com/contacts">Контакты</a>
+          <div class="header__nav-group">
+            <a href="https://dodoktor.com/services">Услуги</a>
+            <a href="https://dodoktor.com/price">Цены</a>
+            <a href="https://dodoktor.com/technology">Технологии</a>
+            <a href="https://dodoktor.com/gallery">До и после</a>
+          </div>
+
+          <span class="header__nav-sep" aria-hidden="true"></span>
+
+          <div class="header__nav-group">
+            <a href="https://dodoktor.com/clinic">О клинике</a>
+            <a href="https://dodoktor.com/our-team">Наша команда</a>
+            <a href="https://dodoktor.com/reviews">Отзывы</a>
+            <a href="https://dodoktor.com/contacts">Контакты</a>
+          </div>
         </nav>
 
         <div class="header__aside">
+          <a class="header__search" href="https://dodoktor.com/?s=" aria-label="Поиск по сайту" title="Поиск по сайту">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.75" cy="10.75" r="6.25" stroke="currentColor" stroke-width="1.6"/>
+              <path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </a>
+
           <span class="header__divider" aria-hidden="true"></span>
           <a class="header__phone" href="tel:22-16-11" aria-label="Позвонить: 22-16-11">
             <img src="assets/icon-phone.svg" alt="" width="32" height="32">
@@ -212,12 +226,13 @@
       </div>
 
       <nav class="menu__nav" aria-label="Мобильная навигация">
-        <a href="https://dodoktor.com/clinic">О клинике</a>
-        <a href="https://dodoktor.com/our-team">Наша команда</a>
         <a href="https://dodoktor.com/services">Услуги</a>
+        <a href="https://dodoktor.com/price">Цены</a>
         <a href="https://dodoktor.com/technology">Технологии</a>
         <a href="https://dodoktor.com/gallery">До и после</a>
-        <a href="https://dodoktor.com/price">Цены</a>
+        <span class="menu__nav-sep" aria-hidden="true"></span>
+        <a href="https://dodoktor.com/clinic">О клинике</a>
+        <a href="https://dodoktor.com/our-team">Наша команда</a>
         <a href="https://dodoktor.com/reviews">Отзывы</a>
         <a href="https://dodoktor.com/contacts">Контакты</a>
       </nav>

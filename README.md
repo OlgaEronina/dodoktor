@@ -69,6 +69,7 @@ dodoktor/
 │   ├── arrow.svg
 │   ├── icon-burger.svg
 │   ├── icon-close.svg
+│   ├── icon-search.svg
 │   ├── icon-phone.svg
 │   ├── icon-youtube.svg
 │   ├── icon-vk.svg
@@ -94,7 +95,7 @@ dodoktor/
 | --- | --- | --- |
 | Шапка | два ряда, 118 px | один ряд, 54 px |
 | Заголовок | Montserrat Medium 84 px, трекинг 2.52 px | Montserrat Medium 84 px, без трекинга |
-| Подзаголовок | 32 px, Light 300, интерлиньяж 1.25 | 32 px, Regular 400, интерлиньяж 1.4 |
+| Подзаголовок | 32 px, Light 300, интерлиньяж 1.25 | 32 px, Light 300, интерлиньяж 1.4 |
 | Текстовый блок | 787 × 462 px | 787 × 468 px |
 | Кнопки | 255 × 60 и 254 × 60 px | 255 × 60 и 254 × 60 px |
 | Зуб | 635 × 833 px, `x = 665`, `y = −18` | 635 × 833 px, прижат к правому краю |
@@ -177,8 +178,8 @@ dodoktor/
   [2560 px](https://www.figma.com/design/U8JDbXKEOSbGTur1GwZAAu/?node-id=6392-14103),
   [поиск 1440](https://www.figma.com/design/U8JDbXKEOSbGTur1GwZAAu/?node-id=6392-15394),
   [поиск 1920](https://www.figma.com/design/U8JDbXKEOSbGTur1GwZAAu/?node-id=6392-15482).
-- Логотип, каркасный зуб, стрелка, иконки соцсетей, бургер и крестик поиска —
-  из макета Figma; файлы сохранены локально в `assets/`.
+- Логотип, каркасный зуб, стрелка, иконки соцсетей, бургер, лупа и крестик
+  поиска — из макета Figma; файлы сохранены локально в `assets/`.
 - Шрифты Montserrat и Inter подключены через Google Fonts. При переносе в
   продакшен их лучше самохостить, чтобы не зависеть от внешнего CDN.
 

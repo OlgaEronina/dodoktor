@@ -152,7 +152,7 @@ button:focus-visible {
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 25.5px;
   justify-self: start;
   min-width: 0;
 }
@@ -160,12 +160,15 @@ button:focus-visible {
 .header__nav-group {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 25.5px;
 }
 
-.header__nav a {
+.header__nav-group a {
   position: relative;
-  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0;
   color: var(--white);
   font-size: 16px;
   font-weight: 500;
@@ -197,7 +200,7 @@ button:focus-visible {
   width: 28px;
   height: 28px;
   flex: 0 0 28px;
-  margin-left: 30px;
+  margin-left: 4.5px;
   place-items: center;
   color: var(--white);
   text-decoration: none;
@@ -205,9 +208,9 @@ button:focus-visible {
   transition: opacity var(--transition);
 }
 
-.header__search svg {
-  width: 24px;
-  height: 24px;
+.header__search img {
+  width: 28px;
+  height: 28px;
 }
 
 .header__search:hover {
@@ -591,7 +594,7 @@ button.header__search {
   max-width: 787px;
   color: var(--white);
   font-size: clamp(18px, min(2.96vh, 2.22vw), 32px);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.4;
 }
 
@@ -1108,7 +1111,7 @@ button.header__search {
     margin-left: 0;
   }
 
-  .header__search svg {
+  .header__search img {
     width: 22px;
     height: 22px;
   }
@@ -1152,7 +1155,6 @@ button.header__search {
 
   .hero__subtitle {
     margin-top: clamp(18px, 3.2vh, 34px);
-    font-weight: 400;
     line-height: 1.4;
   }
 

@@ -5,6 +5,90 @@
   var menuDialog = document.getElementById("menu-dialog");
   var burger = document.querySelector("[data-open='menu']");
 
+  /* ---------- Поиск в шапке ---------- */
+
+  var header = document.querySelector(".header");
+  var searchLink = document.querySelector(".header__search");
+  var searchForm = document.getElementById("header-search");
+  var searchInput = searchForm ? searchForm.querySelector("input[type='search']") : null;
+  var searchClose = searchForm ? searchForm.querySelector("[data-search-close]") : null;
+  var searchBreakpoint = window.matchMedia("(min-width: 1400px)");
+
+  function openSearch() {
+    if (!header || !searchForm) return;
+
+    header.classList.add("is-search-open");
+    searchForm.hidden = false;
+
+    if (searchLink) searchLink.setAttribute("aria-expanded", "true");
+
+    if (searchInput) {
+      searchInput.focus();
+      searchInput.select();
+    }
+  }
+
+  function closeSearch(restoreFocus) {
+    if (!header || !searchForm) return;
+
+    var wasOpen = header.classList.contains("is-search-open");
+    header.classList.remove("is-search-open");
+    searchForm.hidden = true;
+
+    if (searchLink) searchLink.setAttribute("aria-expanded", "false");
+    if (wasOpen && restoreFocus && searchLink) searchLink.focus();
+  }
+
+  if (searchLink) {
+    searchLink.addEventListener("click", function (event) {
+      // На мобильных иконка остаётся обычной ссылкой на поиск сайта
+      if (!searchBreakpoint.matches) return;
+
+      event.preventDefault();
+      openSearch();
+    });
+  }
+
+  if (searchClose) {
+    searchClose.addEventListener("click", function () {
+      closeSearch(true);
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeSearch(true);
+      }
+    });
+  }
+
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var query = searchInput ? searchInput.value.trim() : "";
+      if (!query) {
+        if (searchInput) searchInput.focus();
+        return;
+      }
+
+      // Ссылка вместо перехода формы: так презентация может перехватить
+      // внешний адрес и показать предупреждение, не уводя со страницы.
+      var link = document.createElement("a");
+      link.href = "https://dodoktor.com/?s=" + encodeURIComponent(query);
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+  }
+
+  searchBreakpoint.addEventListener("change", function (event) {
+    if (!event.matches) closeSearch(false);
+  });
+
   /* ---------- Диалоги ---------- */
 
   function syncScrollLock() {
@@ -14,6 +98,8 @@
   function openDialog(name) {
     var dialog = document.getElementById(name + "-dialog");
     if (!dialog) return;
+
+    closeSearch(false);
 
     // Не наслаиваем модальные окна друг на друга
     dialogs.forEach(function (item) {

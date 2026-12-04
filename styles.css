@@ -214,6 +214,101 @@ button:focus-visible {
   opacity: 1;
 }
 
+/* Поиск: раскрытое состояние (десктоп и лэптоп, ≥1400) */
+
+.header__search-form {
+  display: none;
+  align-items: center;
+  gap: 30px;
+  width: 848px;
+  max-width: 100%;
+  flex: 0 1 848px;
+  min-width: 0;
+}
+
+.header__search-field {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 5px 10px;
+  border-bottom: 1px solid #d2d2d2;
+  transition: border-color var(--transition);
+}
+
+.header__search-field:focus-within {
+  border-bottom-color: var(--white);
+}
+
+.header__search-input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header__search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 1;
+}
+
+.header__search-input::-webkit-search-cancel-button,
+.header__search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header__search-close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity var(--transition);
+}
+
+.header__search-close img {
+  width: 28px;
+  height: 28px;
+}
+
+.header__search-close:hover {
+  opacity: 1;
+}
+
+.header__search-close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (min-width: 1400px) {
+  .header.is-search-open .header__nav-group,
+  .header.is-search-open .header__search {
+    display: none;
+  }
+
+  .header.is-search-open .header__search-form {
+    display: flex;
+  }
+}
+
 .header__aside {
   display: flex;
   align-items: center;

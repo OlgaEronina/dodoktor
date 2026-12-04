@@ -40,12 +40,21 @@
             <a href="https://dodoktor.com/contacts">Контакты</a>
           </div>
 
-          <a class="header__search" href="https://dodoktor.com/?s=" aria-label="Поиск по сайту" title="Поиск по сайту">
+          <a class="header__search" href="https://dodoktor.com/?s=" aria-label="Поиск по сайту" title="Поиск по сайту" aria-expanded="false" aria-controls="header-search">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="10.75" cy="10.75" r="6.25" stroke="currentColor" stroke-width="1.6"/>
               <path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
           </a>
+
+          <form class="header__search-form" id="header-search" role="search" action="https://dodoktor.com/" method="get" hidden>
+            <div class="header__search-field">
+              <input class="header__search-input" type="search" name="s" placeholder="Лечение кариеса" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search">
+            </div>
+            <button class="header__search-close" type="button" aria-label="Закрыть поиск" data-search-close>
+              <img src="assets/icon-close.svg" alt="" width="28" height="28">
+            </button>
+          </form>
         </nav>
 
         <div class="header__aside">

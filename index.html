@@ -103,10 +103,14 @@
 
           <div class="hero__actions">
             <button class="btn btn--cta" type="button" data-open="booking">
-              <img src="assets/arrow.svg" alt="" width="28" height="28">
+              <img class="btn__arrow" src="assets/arrow.svg" alt="" width="28" height="28">
               <span>Записаться на приём</span>
+              <img class="btn__arrow btn__arrow--next" src="assets/arrow.svg" alt="" width="28" height="28">
             </button>
-            <a class="btn btn--light" href="https://dodoktor.com/services">Посмотреть услуги</a>
+            <a class="btn btn--light" href="https://dodoktor.com/services">
+              <span class="btn__glow" aria-hidden="true"></span>
+              <span class="btn__label">Посмотреть услуги</span>
+            </a>
           </div>
         </div>
 
@@ -117,6 +121,12 @@
       </main>
     </div>
   </section>
+
+  <svg class="hero__key" aria-hidden="true" focusable="false">
+    <filter id="tooth-key" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.425 1.43 0.145 0 0"/>
+    </filter>
+  </svg>
 
   <!-- Мобильное меню -->
   <dialog class="menu-dialog" id="menu-dialog" aria-label="Меню сайта">

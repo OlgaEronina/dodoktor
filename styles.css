@@ -116,10 +116,6 @@ button:focus-visible {
   background: linear-gradient(119deg, #245698 0%, #3273ca 100%);
 }
 
-.hero__bg {
-  display: none;
-}
-
 .shell {
   position: relative;
   display: flex;
@@ -1241,20 +1237,9 @@ button.header__search {
   }
 }
 
-/* ---------- Десктоп ≥1200: волны на фоне и стеклянная вторая кнопка ---------- */
+/* ---------- Десктоп ≥1200: зуб на переднем плане и стеклянная вторая кнопка ---------- */
 
 @media (min-width: 1200px) {
-  .hero__bg {
-    position: absolute;
-    top: -11.67%;
-    left: -8.39%;
-    display: block;
-    width: 132.5%;
-    height: 132.6%;
-    background: url("assets/hero-bg-waves.jpg") center / cover no-repeat;
-    pointer-events: none;
-  }
-
   .hero__tooth {
     z-index: 3;
     mix-blend-mode: normal;

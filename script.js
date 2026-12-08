@@ -86,6 +86,58 @@
     if (!event.matches) closeSearch(false);
   });
 
+  /* ---------- Видео зуба ---------- */
+
+  var toothBox = document.querySelector(".hero__tooth");
+  var toothVideo = document.querySelector(".hero__tooth-video");
+  var toothBreakpoint = window.matchMedia("(min-width: 900px)");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var toothVideoLoaded = false;
+
+  function syncToothVideo() {
+    if (!toothVideo) return;
+
+    var enabled = toothBreakpoint.matches && !reducedMotion.matches;
+
+    if (enabled) {
+      if (!toothVideoLoaded) {
+        var source = document.createElement("source");
+        source.src = toothVideo.getAttribute("data-src");
+        source.type = "video/mp4";
+        source.addEventListener("error", function () {
+          toothVideo.hidden = true;
+          if (toothBox) toothBox.classList.remove("is-video-ready");
+        });
+        toothVideo.appendChild(source);
+        toothVideo.load();
+        toothVideoLoaded = true;
+      }
+
+      toothVideo.hidden = false;
+      var playback = toothVideo.play();
+      if (playback && typeof playback.catch === "function") playback.catch(function () {});
+    } else {
+      toothVideo.pause();
+      toothVideo.hidden = true;
+      if (toothBox) toothBox.classList.remove("is-video-ready");
+    }
+  }
+
+  if (toothVideo) {
+    toothVideo.addEventListener("playing", function () {
+      if (toothBox) toothBox.classList.add("is-video-ready");
+    });
+
+    toothVideo.addEventListener("error", function () {
+      toothVideo.hidden = true;
+      if (toothBox) toothBox.classList.remove("is-video-ready");
+    });
+
+    syncToothVideo();
+    toothBreakpoint.addEventListener("change", syncToothVideo);
+    reducedMotion.addEventListener("change", syncToothVideo);
+  }
+
   /* ---------- Диалоги ---------- */
 
   function syncScrollLock() {

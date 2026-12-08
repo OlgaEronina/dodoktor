@@ -118,7 +118,6 @@ button:focus-visible {
 
 .shell {
   position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   width: min(calc(100% - 140px), var(--shell-max));
@@ -614,10 +613,34 @@ button.header__search {
   width: min(635px, 48.8%);
   height: 100%;
   max-height: 833px;
-  object-fit: contain;
-  object-position: right center;
+  mix-blend-mode: lighten;
   pointer-events: none;
   user-select: none;
+}
+
+.hero__tooth-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  transition: opacity 0.6s ease;
+}
+
+.hero__tooth.is-video-ready .hero__tooth-fallback {
+  opacity: 0;
+}
+
+/* Кадр видео шире самого зуба: масштабируем и сдвигаем ролик так,
+   чтобы зуб оказался на месте статичной картинки из макета. */
+.hero__tooth-video {
+  position: absolute;
+  top: -9.2%;
+  right: 0;
+  width: auto;
+  height: 118%;
+  max-width: none;
+  transform: translateX(18.3%);
 }
 
 /* ---------- Диалоги ---------- */

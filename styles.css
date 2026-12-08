@@ -678,6 +678,180 @@ button.header__search {
   transform: translateX(18.3%);
 }
 
+/* ---------- О клинике ---------- */
+
+.about {
+  position: relative;
+  background: #e7eaf9;
+  color: #323d51;
+}
+
+.about__inner {
+  width: min(calc(100% - 80px), 1120px);
+  margin: 0 auto;
+  padding: 100px 0;
+}
+
+.about__head {
+  max-width: 1076px;
+}
+
+.about__title {
+  margin: 0;
+  color: #316cb9;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.about__lead {
+  max-width: 1076px;
+  margin: 25px 0 0;
+  color: #323d51;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.about__reviews {
+  margin-top: 60px;
+}
+
+.about__reviews-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.about__subtitle {
+  margin: 0;
+  color: #1b467c;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.about__note {
+  flex-shrink: 0;
+  color: rgba(49, 108, 185, 0.62);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: 32px 30px 34px;
+  overflow: hidden;
+  border: 1.5px solid #d3d8f0;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(182, 213, 255, 0.38) 0%, rgba(182, 213, 255, 0) 58%),
+    #ffffff;
+  box-shadow: 0 12px 30px rgba(36, 86, 152, 0.06);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.about__card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #316cb9 0%, #4380d1 58%, #e043ba 160%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease;
+}
+
+.about__card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.about__icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #316cb9 0%, #4380d1 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(49, 108, 185, 0.26);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.about__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.about__num {
+  color: rgba(49, 108, 185, 0.4);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.about__card-title {
+  margin: 30px 0 0;
+  color: #1b467c;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.about__card-text {
+  margin: 12px 0 0;
+  color: #55617a;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@media (hover: hover) {
+  .about__card:hover {
+    transform: translateY(-6px);
+    border-color: #4380d1;
+    box-shadow: 0 24px 50px rgba(36, 86, 152, 0.16);
+  }
+
+  .about__card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .about__card:hover .about__icon {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 26px rgba(49, 108, 185, 0.34);
+  }
+}
+
 /* ---------- Диалоги ---------- */
 
 .dialog {
@@ -1499,6 +1673,93 @@ button.header__search {
 
   .hero__actions {
     margin-top: 36px;
+  }
+}
+
+/* ---------- Адаптивность блока «О клинике» ---------- */
+
+@media (max-width: 1199px) {
+  .about__inner {
+    padding: 80px 0;
+  }
+
+  .about__title {
+    font-size: 38px;
+  }
+
+  .about__subtitle {
+    font-size: 25px;
+  }
+
+  .about__cards {
+    gap: 22px;
+  }
+
+  .about__card {
+    padding: 28px 24px 30px;
+  }
+}
+
+@media (max-width: 899px) {
+  .about__inner {
+    width: calc(100% - 40px);
+    padding: 64px 0;
+  }
+
+  .about__title {
+    font-size: 32px;
+    letter-spacing: 0.8px;
+  }
+
+  .about__lead {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  .about__reviews {
+    margin-top: 44px;
+  }
+
+  .about__subtitle {
+    font-size: 23px;
+  }
+
+  .about__note {
+    display: none;
+  }
+
+  .about__cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .about__card {
+    min-height: 0;
+    padding: 26px 24px 28px;
+  }
+
+  .about__card-title {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 599px) {
+  .about__inner {
+    padding: 52px 0 56px;
+  }
+
+  .about__title {
+    font-size: 28px;
+    letter-spacing: 0.6px;
+  }
+
+  .about__subtitle {
+    font-size: 21px;
+  }
+
+  .about__card-text {
+    font-size: 14px;
   }
 }
 

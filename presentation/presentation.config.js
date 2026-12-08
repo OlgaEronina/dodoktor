@@ -6,7 +6,7 @@ window.PRESENTATION_CONFIG = {
   pages: [
     {
       id: "home",
-      title: "Первый экран",
+      title: "Главная",
       desktopPath: "../index.html",
       mobileMode: "responsive",
     },

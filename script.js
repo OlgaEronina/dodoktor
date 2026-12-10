@@ -270,6 +270,121 @@
     });
   });
 
+  /* ---------- Карусель отзывов ---------- */
+
+  var reviewsViewport = document.querySelector(".reviews__viewport");
+  var reviewsTrack = document.querySelector("[data-reviews-track]");
+  var reviewsPrev = document.querySelector("[data-reviews-prev]");
+  var reviewsNext = document.querySelector("[data-reviews-next]");
+
+  if (reviewsViewport && reviewsTrack) {
+    var reviewCards = Array.prototype.slice.call(reviewsTrack.children);
+    var reviewsIndex = Math.min(1, Math.max(0, reviewCards.length - 1));
+    var reviewsFrame = 0;
+
+    var layoutReviews = function () {
+      if (!reviewCards.length) return;
+
+      var gap = parseFloat(window.getComputedStyle(reviewsTrack).columnGap) || 30;
+      var cardWidth = reviewCards[0].getBoundingClientRect().width;
+      var viewportWidth = reviewsViewport.clientWidth;
+      var offset = (viewportWidth - cardWidth) / 2 - reviewsIndex * (cardWidth + gap);
+
+      reviewsTrack.style.transform = "translateX(" + offset + "px)";
+    };
+
+    var queueReviewsLayout = function () {
+      window.cancelAnimationFrame(reviewsFrame);
+      reviewsFrame = window.requestAnimationFrame(layoutReviews);
+    };
+
+    var showReview = function (direction) {
+      if (reviewCards.length < 2) return;
+      reviewsIndex = (reviewsIndex + direction + reviewCards.length) % reviewCards.length;
+      layoutReviews();
+    };
+
+    if (reviewsPrev) {
+      reviewsPrev.addEventListener("click", function () {
+        showReview(-1);
+      });
+    }
+
+    if (reviewsNext) {
+      reviewsNext.addEventListener("click", function () {
+        showReview(1);
+      });
+    }
+
+    window.addEventListener("resize", queueReviewsLayout);
+    layoutReviews();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(queueReviewsLayout);
+    }
+  }
+
+  /* ---------- Стрелки в блоке врачей ---------- */
+
+  var doctorsTrack = document.querySelector("[data-doctors-track]");
+  var doctorsPrev = document.querySelector("[data-doctors-prev]");
+  var doctorsNext = document.querySelector("[data-doctors-next]");
+
+  if (doctorsTrack) {
+    var scrollDoctors = function (direction) {
+      var card = doctorsTrack.firstElementChild;
+      var step = card ? card.getBoundingClientRect().width + 30 : 380;
+      doctorsTrack.parentElement.scrollBy({ left: direction * step, behavior: "smooth" });
+    };
+
+    if (doctorsPrev) {
+      doctorsPrev.addEventListener("click", function () {
+        scrollDoctors(-1);
+      });
+    }
+
+    if (doctorsNext) {
+      doctorsNext.addEventListener("click", function () {
+        scrollDoctors(1);
+      });
+    }
+  }
+
+  /* ---------- Форма внизу страницы ---------- */
+
+  var leadForm = document.getElementById("lead-form");
+
+  if (leadForm) {
+    var leadPhone = leadForm.querySelector("input[type='tel']");
+    var leadSuccess = leadForm.querySelector(".lead-form__success");
+
+    if (leadPhone) {
+      leadPhone.addEventListener("input", function () {
+        leadPhone.setCustomValidity("");
+      });
+    }
+
+    leadForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (leadPhone) {
+        var digits = normalizePhone(leadPhone.value);
+        leadPhone.setCustomValidity(
+          digits.length < 10 || digits.length > 15 ? "Введите телефон в формате +7 (___) ___-__-__" : ""
+        );
+      }
+
+      if (!leadForm.reportValidity()) return;
+
+      leadForm.classList.add("is-sent");
+      if (leadSuccess) {
+        leadSuccess.hidden = false;
+        leadSuccess.setAttribute("tabindex", "-1");
+        leadSuccess.focus();
+      }
+    });
+  }
+
   /* ---------- Меню на десктопе ---------- */
 
   var desktop = window.matchMedia("(min-width: 1800px)");

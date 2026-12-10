@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://dodoktor.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -188,6 +188,471 @@
       </div>
     </div>
   </section>
+
+  <!-- Врачи -->
+  <section class="page-section doctors" id="doctors" aria-labelledby="doctors-title">
+    <div class="page-section__inner">
+      <h2 class="page-section__title" id="doctors-title">Врачи стоматологии ДоДоктор</h2>
+
+      <div class="doctors__carousel">
+        <ul class="doctors__track" data-doctors-track>
+          <li class="doctor-card">
+            <div class="doctor-card__photo">
+              <img src="assets/doctor-photo.png" alt="Гривков Алексей Сергеевич" width="350" height="387" loading="lazy">
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__name">Гривков<br>Алексей Сергеевич</p>
+              <p class="doctor-card__role">Главный врач, стоматолог-ортопед,<br>кандидат медицинских наук</p>
+              <div class="doctor-card__links">
+                <a href="https://dodoktor.com/our-team">Подробнее</a>
+                <button type="button" data-open="booking">Записаться</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="doctor-card">
+            <div class="doctor-card__photo">
+              <img src="assets/doctor-photo.png" alt="Гривков Алексей Сергеевич" width="350" height="387" loading="lazy">
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__name">Гривков<br>Алексей Сергеевич</p>
+              <p class="doctor-card__role">Главный врач, стоматолог-ортопед,<br>кандидат медицинских наук</p>
+              <div class="doctor-card__links">
+                <a href="https://dodoktor.com/our-team">Подробнее</a>
+                <button type="button" data-open="booking">Записаться</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="doctor-card">
+            <div class="doctor-card__photo">
+              <img src="assets/doctor-photo.png" alt="Гривков Алексей Сергеевич" width="350" height="387" loading="lazy">
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__name">Гривков<br>Алексей Сергеевич</p>
+              <p class="doctor-card__role">Главный врач, стоматолог-ортопед,<br>кандидат медицинских наук</p>
+              <div class="doctor-card__links">
+                <a href="https://dodoktor.com/our-team">Подробнее</a>
+                <button type="button" data-open="booking">Записаться</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section-nav">
+        <a class="pill pill--outline pill--wide" href="https://dodoktor.com/our-team">Все сотрудники</a>
+        <div class="section-nav__arrows">
+          <button class="pill pill--outline pill--arrow" type="button" data-doctors-prev aria-label="Предыдущие сотрудники">Назад</button>
+          <button class="pill pill--outline pill--arrow" type="button" data-doctors-next aria-label="Следующие сотрудники">Вперед</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section class="page-section services" id="services" aria-labelledby="services-title">
+    <div class="page-section__inner">
+      <h2 class="page-section__title" id="services-title">Услуги</h2>
+
+      <div class="services__grid">
+        <div class="services__row services__row--top">
+          <a class="service-feature" href="https://dodoktor.com/services">
+            <img class="service-feature__photo" src="assets/services-dentist.png" alt="" width="640" height="640" loading="lazy">
+            <span class="service-feature__content">
+              <span class="service-feature__title">Все услуги стоматологии — от&nbsp;профилактики до&nbsp;восстановления зубов</span>
+              <span class="pill pill--light">Все услуги</span>
+            </span>
+          </a>
+
+          <a class="service-tile" href="https://dodoktor.com/services/hygiene/" style="--tile-image:url('assets/service-hygiene.png')">
+            <span class="service-tile__title">Гигиеническая чистка зубов</span>
+            <img class="service-tile__arrow" src="assets/icon-arrow-white.svg" alt="" width="29" height="29">
+          </a>
+        </div>
+
+        <div class="services__row services__row--bottom">
+          <a class="service-tile" href="https://dodoktor.com/services/smart-treatment/" style="--tile-image:url('assets/service-treatment.png')">
+            <span class="service-tile__title">Умное лечение</span>
+            <img class="service-tile__arrow" src="assets/icon-arrow-white.svg" alt="" width="29" height="29">
+          </a>
+
+          <a class="service-tile" href="https://dodoktor.com/services/kids/" style="--tile-image:url('assets/service-kids.png')">
+            <span class="service-tile__title">Лечение зубов детям</span>
+            <img class="service-tile__arrow" src="assets/icon-arrow-white.svg" alt="" width="29" height="29">
+          </a>
+
+          <a class="service-tile" href="https://dodoktor.com/services/implantation/" style="--tile-image:url('assets/service-implants.png')">
+            <span class="service-tile__title">Имплантация зубов</span>
+            <img class="service-tile__arrow" src="assets/icon-arrow-white.svg" alt="" width="29" height="29">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Выберите, что вас беспокоит -->
+  <section class="page-section concerns" id="concerns" aria-labelledby="concerns-title">
+    <div class="page-section__inner">
+      <div class="concerns__head">
+        <h2 class="page-section__title" id="concerns-title">Выберите, что вас беспокоит</h2>
+        <p class="concerns__lead">Самые частые ситуации пациентов и понятные решения.</p>
+      </div>
+
+      <div class="concerns__grid">
+        <article class="concern-card">
+          <div class="concern-card__text">
+            <h3>Болит зуб</h3>
+            <p>Найдём причину боли и&nbsp;поможем сохранить зуб.</p>
+          </div>
+          <div class="concern-card__media">
+            <img src="assets/bother-pain.png" alt="" width="420" height="420" loading="lazy">
+          </div>
+        </article>
+
+        <article class="concern-card">
+          <div class="concern-card__text">
+            <h3>Зуб разрушен или сломан</h3>
+            <p>Восстановим форму и&nbsp;функцию зуба с&nbsp;помощью пломбы или&nbsp;коронки.</p>
+          </div>
+          <div class="concern-card__media">
+            <img src="assets/bother-broken.png" alt="" width="420" height="420" loading="lazy">
+          </div>
+        </article>
+
+        <article class="concern-card">
+          <div class="concern-card__text">
+            <h3>Не хватает зуба</h3>
+            <p>Подберём способ восстановления&nbsp;— от&nbsp;протезирования до&nbsp;имплантации.</p>
+          </div>
+          <div class="concern-card__media">
+            <img src="assets/bother-missing.png" alt="" width="420" height="420" loading="lazy">
+          </div>
+        </article>
+
+        <article class="concern-card">
+          <div class="concern-card__text">
+            <h3>Не нравится прикус или положение зубов</h3>
+            <p>Поможем выровнять зубы и&nbsp;скорректировать прикус.</p>
+          </div>
+          <div class="concern-card__media">
+            <img src="assets/bother-bite.png" alt="" width="420" height="420" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Технологии -->
+  <section class="page-section tech" id="technologies" aria-labelledby="tech-title">
+    <div class="page-section__inner">
+      <div class="tech__head">
+        <h2 class="page-section__title" id="tech-title">Технологии</h2>
+        <p class="tech__text">Технологии цифровой стоматологии включают в себя широкий спектр инструментов и&nbsp;программных решений для диагностики, планирования, лечения и&nbsp;восстановления зубов и&nbsp;десен.</p>
+        <p class="tech__text">Ниже перечислены «технологии», которые помогут вам в&nbsp;комфортном и&nbsp;безопасном лечении, позволят уменьшить количество посещений стоматолога и&nbsp;сократить время лечения, что сэкономит ваше время и&nbsp;деньги.</p>
+      </div>
+
+      <a class="tech-video" href="https://www.youtube.com/@dodoktor" target="_blank" rel="noopener" aria-label="Смотреть видео о цифровой имплантации">
+        <span class="tech-video__head">
+          <img class="tech-video__mark" src="assets/icon-tooth-mark.svg" alt="" width="41" height="44">
+          <span class="tech-video__title">Цифровая имплантация</span>
+        </span>
+        <img class="tech-video__play" src="assets/icon-youtube-white.svg" alt="" width="48" height="48">
+      </a>
+
+      <div class="section-nav section-nav--tech">
+        <a class="pill pill--solid pill--wide" href="https://dodoktor.com/technology">Все технологии</a>
+        <div class="section-nav__arrows">
+          <button class="pill pill--outline pill--arrow" type="button" aria-label="Предыдущая технология">Назад</button>
+          <button class="pill pill--outline pill--arrow" type="button" aria-label="Следующая технология">Вперед</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section class="page-section reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="page-section__inner">
+      <h2 class="page-section__title" id="reviews-title">Отзывы</h2>
+
+      <div class="reviews__intro">
+        <h3 class="reviews__subtitle">Что пациенты отмечают чаще всего</h3>
+        <ul class="reviews__highlights">
+          <li class="reviews__highlight">
+            <h4>Доброжелательность</h4>
+            <p>Внимание к&nbsp;деталям и&nbsp;готовность разобраться в&nbsp;проблеме пациента.</p>
+          </li>
+          <li class="reviews__highlight">
+            <h4>Спокойствие во время лечения</h4>
+            <p>Аккуратная работа врачей и&nbsp;атмосфера, в&nbsp;которой легче справиться с&nbsp;волнением.</p>
+          </li>
+          <li class="reviews__highlight">
+            <h4>Особый подход к детям</h4>
+            <p>Умение расположить ребёнка к&nbsp;себе и&nbsp;сделать знакомство со&nbsp;стоматологией приятнее.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="reviews__carousel">
+        <div class="reviews__controls">
+          <button class="circle-button" type="button" data-reviews-prev aria-label="Предыдущий отзыв">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="circle-button circle-button--solid" type="button" data-reviews-next aria-label="Следующий отзыв">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="reviews__viewport">
+          <ul class="reviews__track" data-reviews-track>
+            <li class="review-card">
+              <div class="review-card__top">
+                <div class="review-card__author">
+                  <img class="review-card__avatar" src="assets/review-avatar.png" alt="" width="43" height="43" loading="lazy">
+                  <div>
+                    <p class="review-card__name">Марина</p>
+                    <p class="review-card__date">30.04.2019г.</p>
+                  </div>
+                </div>
+                <div class="review-card__ratings">
+                  <img src="assets/prodoktorov.svg" alt="ПроДокторов" width="120" height="14" loading="lazy">
+                  <span class="review-card__stars" role="img" aria-label="Оценка 4 из 5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <p class="review-card__text">И&nbsp;я хочу выразить свою благодарность замечательному доктору, профессионалу своего дела, Гривкову Алексею Сергеевичу! Благодаря ему я&nbsp;теперь открыто улыбаюсь 🤗 Проделана большая работа длиною в&nbsp;7&nbsp;месяцев! И&nbsp;теперь я&nbsp;ещё более счастливый человек!</p>
+
+              <div class="review-card__bottom">
+                <div class="review-card__doctor">
+                  <p class="review-card__doctor-label">Отзыв о враче</p>
+                  <div class="review-card__doctor-row">
+                    <img class="review-card__doctor-photo" src="assets/doctor-photo.png" alt="" width="43" height="43" loading="lazy">
+                    <div>
+                      <p class="review-card__doctor-name">Гривков Алексей Сергеевич</p>
+                      <p class="review-card__doctor-role">врач стоматолог-ортопед-хирург</p>
+                    </div>
+                  </div>
+                </div>
+                <a class="review-card__team" href="https://dodoktor.com/our-team">Вся команда специалистов</a>
+              </div>
+            </li>
+
+            <li class="review-card">
+              <div class="review-card__top">
+                <div class="review-card__author">
+                  <img class="review-card__avatar" src="assets/review-avatar.png" alt="" width="43" height="43" loading="lazy">
+                  <div>
+                    <p class="review-card__name">Ольга</p>
+                    <p class="review-card__date">18.06.2023г.</p>
+                  </div>
+                </div>
+                <div class="review-card__ratings">
+                  <img src="assets/prodoktorov.svg" alt="ПроДокторов" width="120" height="14" loading="lazy">
+                  <span class="review-card__stars" role="img" aria-label="Оценка 4 из 5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <p class="review-card__text">Огромное спасибо всей команде клиники за&nbsp;внимательное отношение и&nbsp;спокойствие на&nbsp;каждом приёме. Всё объяснили, показали на&nbsp;снимках и&nbsp;составили понятный план лечения. Теперь хожу к&nbsp;стоматологу без страха!</p>
+
+              <div class="review-card__bottom">
+                <div class="review-card__doctor">
+                  <p class="review-card__doctor-label">Отзыв о враче</p>
+                  <div class="review-card__doctor-row">
+                    <img class="review-card__doctor-photo" src="assets/doctor-photo.png" alt="" width="43" height="43" loading="lazy">
+                    <div>
+                      <p class="review-card__doctor-name">Гривков Алексей Сергеевич</p>
+                      <p class="review-card__doctor-role">врач стоматолог-ортопед-хирург</p>
+                    </div>
+                  </div>
+                </div>
+                <a class="review-card__team" href="https://dodoktor.com/our-team">Вся команда специалистов</a>
+              </div>
+            </li>
+
+            <li class="review-card">
+              <div class="review-card__top">
+                <div class="review-card__author">
+                  <img class="review-card__avatar" src="assets/review-avatar.png" alt="" width="43" height="43" loading="lazy">
+                  <div>
+                    <p class="review-card__name">Сергей</p>
+                    <p class="review-card__date">02.11.2022г.</p>
+                  </div>
+                </div>
+                <div class="review-card__ratings">
+                  <img src="assets/prodoktorov.svg" alt="ПроДокторов" width="120" height="14" loading="lazy">
+                  <span class="review-card__stars" role="img" aria-label="Оценка 4 из 5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-1.7 0-2.5-.9-4.4-.9C4.8 1.5 3 3.5 3 6.4c0 2.3 1 3.6 1.5 5.4.5 1.6.4 3.4.9 5.1.3 1.3 1 2.2 2 2.2 1.2 0 1.6-1.1 1.9-2.6.3-1.5.5-3.2 1.7-3.2s1.5 1.7 1.8 3.2c.3 1.5.7 2.6 1.9 2.6 1 0 1.7-.9 2-2.2.5-1.7.4-3.5.9-5.1.5-1.8 1.5-3.1 1.5-5.4 0-2.9-1.8-4.9-4.6-4.9-1.9 0-2.7.9-4.4.9Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <p class="review-card__text">Пришёл с&nbsp;сильной болью, приняли в&nbsp;тот&nbsp;же день. Врач быстро снял неприятные ощущения и&nbsp;подробно рассказал, как лечить зуб дальше. Отдельное спасибо администраторам за&nbsp;заботу и&nbsp;удобное время приёма.</p>
+
+              <div class="review-card__bottom">
+                <div class="review-card__doctor">
+                  <p class="review-card__doctor-label">Отзыв о враче</p>
+                  <div class="review-card__doctor-row">
+                    <img class="review-card__doctor-photo" src="assets/doctor-photo.png" alt="" width="43" height="43" loading="lazy">
+                    <div>
+                      <p class="review-card__doctor-name">Гривков Алексей Сергеевич</p>
+                      <p class="review-card__doctor-role">врач стоматолог-ортопед-хирург</p>
+                    </div>
+                  </div>
+                </div>
+                <a class="review-card__team" href="https://dodoktor.com/our-team">Вся команда специалистов</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reviews__cta">
+          <a class="pill pill--solid pill--review" href="https://dodoktor.com/reviews">Все отзывы</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="page-section contacts" id="contacts" aria-labelledby="contacts-title">
+    <div class="page-section__inner">
+      <h2 class="page-section__title" id="contacts-title">Контакты</h2>
+
+      <div class="contacts__body">
+        <div class="contacts__info">
+          <div class="contacts__col">
+            <h3 class="contacts__heading">Режим работы</h3>
+            <dl class="contacts__hours">
+              <div><dt>Пн–пт</dt><dd>8:00–20:00</dd></div>
+              <div><dt>Сб</dt><dd>9:00 — 15:00</dd></div>
+              <div><dt>Вскр</dt><dd>Выходной</dd></div>
+            </dl>
+          </div>
+
+          <div class="contacts__col">
+            <a class="contacts__phone" href="tel:+78162221611">
+              <img src="assets/icon-phone-blue.svg" alt="" width="28" height="28">
+              8 (8162) 22-16-11
+            </a>
+            <p class="contacts__address">
+              <img src="assets/icon-pin.svg" alt="" width="28" height="28">
+              <span>г. Великий Новгород, Большая Санкт-Петербургская, д.108, к.3 (микрорайон Луговой)</span>
+            </p>
+          </div>
+
+          <div class="contacts__col">
+            <h3 class="contacts__heading">Как добраться</h3>
+            <div class="contacts__route">
+              <p><img src="assets/icon-bus.svg" alt="" width="28" height="28"><span>Добраться на автобусах: <strong>№ 5, 9, 9а, 12, 33, 101</strong></span></p>
+              <p><img src="assets/icon-trolleybus.svg" alt="" width="28" height="28"><span>Добраться на троллейбусах: <strong>№ 1, 2, 4 (остановка «На Сенной»)</strong></span></p>
+            </div>
+          </div>
+        </div>
+
+        <a class="contacts__map" href="https://dodoktor.com/contacts" aria-label="Открыть контакты и карту проезда">
+          <img src="assets/map.jpg" alt="Карта: клиника ДоДоктор на Большой Санкт-Петербургской, 108, к.3" width="1460" height="928" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма записи -->
+  <section class="lead" id="lead" aria-labelledby="lead-title">
+    <div class="lead__inner">
+      <h2 class="lead__title" id="lead-title">Не знаете, к какому специалисту записаться?</h2>
+      <p class="lead__subtitle">Напишите нам, а мы с вами свяжемся и проконсультируем</p>
+
+      <form class="lead-form" id="lead-form" novalidate>
+        <label class="lead-form__field">
+          <span class="visually-hidden">Ваше имя</span>
+          <input type="text" name="name" autocomplete="name" placeholder="Укажите ваше имя*" required>
+        </label>
+        <label class="lead-form__field">
+          <span class="visually-hidden">Номер телефона</span>
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Номер телефона*" required>
+        </label>
+        <label class="lead-form__consent">
+          <input type="checkbox" name="consent" required>
+          <span>Я ознакомлен с обработкой персональных данных и согласен с <a href="https://dodoktor.com/personal-data/" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+        </label>
+        <button class="lead-form__submit" type="submit">Отправить</button>
+        <p class="lead-form__success" role="status" aria-live="polite" hidden>Спасибо! В реальной форме заявка уйдёт администратору, и он свяжется с вами.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <nav class="footer__menu" aria-label="Навигация в подвале">
+        <a href="https://dodoktor.com/clinic">О клинике</a>
+        <a href="https://dodoktor.com/technology">Технологии</a>
+        <a href="https://dodoktor.com/services">Услуги</a>
+        <a href="https://dodoktor.com/our-team">Наша команда</a>
+        <a href="https://dodoktor.com/gallery">Фото До и После</a>
+        <a href="https://dodoktor.com/price">Цены</a>
+        <a href="https://dodoktor.com/reviews">Отзывы</a>
+        <a href="https://dodoktor.com/contacts">Контакты</a>
+      </nav>
+
+      <div class="footer__row footer__row--social">
+        <div class="footer__social">
+          <div class="footer__social-line">
+            <p>Присоединяйтесь к нам в социальных сетях:</p>
+            <div class="footer__social-links">
+              <a href="https://www.youtube.com/@dodoktor" target="_blank" rel="noopener">Ютуб</a>
+              <a href="https://vk.com/dodoktor" target="_blank" rel="noopener">Вконтакте</a>
+              <a href="https://www.instagram.com/dodoktor_vn/" target="_blank" rel="noopener">Инстаграм*</a>
+            </div>
+          </div>
+          <p class="footer__disclaimer">*Принадлежит Meta, признанной экстремистской организацией и запрещенной в РФ</p>
+        </div>
+        <div class="footer__phones">
+          <a href="tel:+78162221611">8 (8162) 22-16-11</a>
+          <a href="tel:+79217296012">8 (921) 729-60-12</a>
+        </div>
+      </div>
+
+      <div class="footer__row footer__row--brand">
+        <div class="footer__brand-left">
+          <a class="footer__logo" href="https://dodoktor.com/" aria-label="ДоДоктор — на главную">
+            <img src="assets/logo-footer.svg" alt="ДоДоктор. Цифровая стоматология" width="209" height="44" loading="lazy">
+          </a>
+          <span class="footer__divider" aria-hidden="true"></span>
+          <div class="footer__legal">
+            <a href="https://dodoktor.com/legal/">Вся правовая информация</a>
+            <a href="https://dodoktor.com/personal-data/">Политика конфиденциальности</a>
+          </div>
+        </div>
+        <p class="footer__license"><img src="assets/icon-license.svg" alt="" width="28" height="28">Лицензия № ЛО-53-01-001176 от 27.10.2017 г.</p>
+        <a class="footer__sitemap" href="https://dodoktor.com/sitemap.xml">Карта сайта</a>
+      </div>
+
+      <div class="footer__row footer__row--bottom">
+        <p class="footer__copyright">© 2014 - 2023 "До Доктор" Стоматология. Все права защищены.</p>
+        <a class="footer__accessibility" href="https://dodoktor.com/">
+          <img src="assets/icon-eye.svg" alt="" width="24" height="24">Версия для слабовидящих
+        </a>
+        <p class="footer__studio"><img src="assets/studio-logo.svg" alt="" width="31" height="31"><span>Разработано в студии: <a href="https://artgorka.ru/" target="_blank" rel="noopener">Арт Горка</a>.</span></p>
+      </div>
+    </div>
+    <p class="footer__attention">Имеются противопоказания. Проконсультируйтесь со специалистом.</p>
+  </footer>
 
   <!-- Мобильное меню -->
   <dialog class="menu-dialog" id="menu-dialog" aria-label="Меню сайта">

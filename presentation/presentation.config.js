@@ -8,7 +8,7 @@ window.PRESENTATION_CONFIG = {
       id: "home",
       title: "Главная",
       desktopPath: "../index.html",
-      mobileMode: "responsive",
+      mobileMode: "unavailable",
     },
   ],
 };

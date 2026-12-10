@@ -376,7 +376,26 @@
     clearLoadTimers();
     showOnly(null);
     attachFrameHooks();
+    preloadFrameImages();
     syncFromFrame();
+  }
+
+  /* The presentation is scrolled as one long page, so load every image at
+     once and avoid empty frames below the fold waiting for lazy loading. */
+  function preloadFrameImages() {
+    var doc;
+
+    try {
+      doc = frame.contentDocument;
+    } catch (error) {
+      return;
+    }
+
+    if (!doc) return;
+
+    Array.prototype.forEach.call(doc.images, function (img) {
+      if (img.loading === "lazy") img.loading = "eager";
+    });
   }
 
   function withCacheBust(src) {

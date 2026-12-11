@@ -14,9 +14,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Source+Sans+Pro:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fixed-menu.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="fixed-menu" data-fixed-menu aria-hidden="true" inert>
+    <div class="fixed-menu__inner">
+      <a class="fixed-menu__logo" href="index.html" aria-label="ДоДоктор — на главную">
+        <img src="assets/logo.svg" alt="ДоДоктор. Цифровая стоматология" width="160" height="34">
+      </a>
+
+      <nav class="fixed-menu__nav" aria-label="Быстрая навигация">
+        <a href="#services">Услуги</a>
+        <a href="https://dodoktor.com/price">Цены</a>
+        <a href="#technologies">Технологии</a>
+        <a href="#doctors">Врачи</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="fixed-menu__aside">
+        <a class="fixed-menu__phone" href="tel:+78162221611">
+          <img src="assets/icon-phone.svg" alt="" width="24" height="24">
+          <span>22-16-11</span>
+        </a>
+
+        <button class="btn btn--glass fixed-menu__cta" type="button" data-open="booking">
+          <span>Записаться</span>
+        </button>
+
+        <button class="fixed-menu__menu" type="button" aria-label="Открыть меню" aria-controls="menu-dialog" aria-expanded="false" data-open="menu">
+          <img src="assets/icon-burger.svg" alt="" width="28" height="28">
+        </button>
+      </div>
+    </div>
+  </div>
 
   <section class="hero">
     <div class="shell">
@@ -749,5 +782,6 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="fixed-menu.js"></script>
 </body>
 </html>

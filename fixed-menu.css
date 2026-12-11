@@ -1,0 +1,211 @@
+/* =========================================================
+   ДоДоктор — закреплённое меню
+   ========================================================= */
+
+.fixed-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  border-bottom: 1px solid rgba(182, 213, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(27, 61, 109, 0.96) 0%, rgba(21, 50, 93, 0.94) 100%);
+  box-shadow: 0 12px 34px rgba(7, 25, 49, 0.24);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.28s ease, visibility 0.28s ease;
+}
+
+.fixed-menu.is-visible {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.fixed-menu__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: min(calc(100% - 40px), 1120px);
+  height: 72px;
+  margin: 0 auto;
+}
+
+.fixed-menu__logo {
+  display: block;
+  flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+
+.fixed-menu__logo img {
+  display: block;
+  width: 160px;
+  height: auto;
+}
+
+.fixed-menu__logo:hover {
+  opacity: 0.85;
+}
+
+.fixed-menu__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.fixed-menu__nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.fixed-menu__nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background: #b6d5ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition);
+}
+
+.fixed-menu__nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.fixed-menu__nav a:focus-visible,
+.fixed-menu__logo:focus-visible,
+.fixed-menu__phone:focus-visible,
+.fixed-menu__menu:focus-visible {
+  outline: 2px solid #b6d5ff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.fixed-menu__aside {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.fixed-menu__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.fixed-menu__phone img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.fixed-menu__phone span {
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.fixed-menu__phone:hover span {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.fixed-menu .btn--glass {
+  height: 44px;
+  min-width: 170px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.fixed-menu__menu {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(182, 213, 255, 0.26);
+  border-radius: 14px;
+  background: rgba(182, 213, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.fixed-menu__menu img {
+  width: 28px;
+  height: 28px;
+}
+
+.fixed-menu__menu:hover {
+  background: rgba(182, 213, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.fixed-menu__menu:active {
+  transform: translateY(0);
+}
+
+/* Якоря не должны прятаться под закреплённой панелью */
+#about,
+#doctors,
+#concerns,
+#services,
+#technologies,
+#reviews,
+#contacts,
+#lead {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 1150px) {
+  .fixed-menu__phone {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .fixed-menu__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .fixed-menu__inner {
+    width: calc(100% - 32px);
+    gap: 14px;
+  }
+
+  .fixed-menu__logo img {
+    width: 140px;
+  }
+
+  .fixed-menu .btn--glass {
+    min-width: 0;
+    padding: 0 18px;
+  }
+}

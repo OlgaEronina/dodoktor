@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245698">
+  <title>Гривков Алексей Сергеевич — ДоДоктор</title>
+  <meta name="description" content="Гривков Алексей Сергеевич — главный врач, стоматолог-ортопед, кандидат медицинских наук. Образование, профессиональные навыки и отзывы пациентов клиники «ДоДоктор».">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Source+Sans+Pro:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="doctor.css">
+</head>
+<body class="doctor-page">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="doctor-header">
+    <img class="doctor-header__tooth" src="assets/tooth-cover.png" alt="" aria-hidden="true">
+    <span class="doctor-header__veil" aria-hidden="true"></span>
+
+    <div class="doctor-header__inner">
+      <div class="doctor-top">
+        <div class="doctor-top__left">
+          <a class="doctor-logo" href="index.html" aria-label="ДоДоктор — на главную">
+            <img src="assets/logo.svg" alt="ДоДоктор. Цифровая стоматология" width="209" height="44">
+          </a>
+
+          <a class="doctor-phone" href="tel:+78162221611">
+            <img src="assets/doctor-phone.svg" alt="" width="28" height="28">
+            22-16-11
+          </a>
+
+          <div class="doctor-socials" role="group" aria-label="Социальные сети">
+            <a href="https://www.youtube.com/@dodoktor" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/doctor-youtube.svg" alt="" width="32" height="32"></a>
+            <a href="https://vk.com/dodoktor" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="assets/doctor-vk.svg" alt="" width="32" height="32"></a>
+            <a href="https://www.instagram.com/dodoktor_vn/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/doctor-instagram.svg" alt="" width="32" height="32"></a>
+          </div>
+        </div>
+
+        <div class="doctor-top__right">
+          <a class="doctor-icon-button" href="https://dodoktor.com/?s=" aria-label="Поиск по сайту" title="Поиск по сайту">
+            <img src="assets/doctor-search.svg" alt="" width="28" height="28">
+          </a>
+          <button class="doctor-icon-button" type="button" aria-label="Открыть меню" aria-controls="menu-dialog" aria-expanded="false" data-open="menu">
+            <img src="assets/doctor-menu.svg" alt="" width="32" height="32">
+          </button>
+        </div>
+      </div>
+
+      <nav class="doctor-crumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <img src="assets/doctor-chevron.svg" alt="" width="6" height="10">
+        <a href="index.html#doctors">Наша команда</a>
+        <img src="assets/doctor-chevron.svg" alt="" width="6" height="10">
+        <span aria-current="page">Гривков Алексей Сергеевич</span>
+      </nav>
+
+      <div class="doctor-hero-bottom">
+        <h1 class="doctor-title">Гривков Алексей Сергеевич</h1>
+        <button class="btn btn--cta doctor-cta" type="button" data-open="booking">
+          <img class="btn__arrow" src="assets/arrow.svg" alt="" width="28" height="28">
+          <span>Записаться на прием</span>
+          <img class="btn__arrow btn__arrow--next" src="assets/arrow.svg" alt="" width="28" height="28">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doctor-tabs">
+    <div class="doctor-tabs__inner" role="tablist" aria-label="Разделы страницы врача">
+      <button class="doctor-tab is-active" type="button" role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about" data-doctor-tab="about">О специалисте</button>
+      <button class="doctor-tab" type="button" role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-doctor-tab="reviews">Отзывы</button>
+      <button class="doctor-tab" type="button" role="tab" id="tab-schedule" aria-selected="false" aria-controls="panel-schedule" tabindex="-1" data-doctor-tab="schedule">Расписание врача</button>
+    </div>
+  </div>
+
+  <main class="doctor-main" id="main" tabindex="-1">
+    <div class="doctor-main__inner">
+      <!-- О специалисте -->
+      <section class="doctor-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-doctor-panel="about">
+        <div class="doctor-info">
+          <div class="doctor-info__photo">
+            <img src="assets/doctor-photo.png" alt="Гривков Алексей Сергеевич" width="350" height="387">
+          </div>
+
+          <div class="doctor-info__body">
+            <div class="doctor-info__head">
+              <div>
+                <p class="doctor-info__name">Гривков Алексей Сергеевич</p>
+                <p class="doctor-info__role">Главный врач, стоматолог-ортопед, кандидат медицинских наук</p>
+              </div>
+              <button class="doctor-link" type="button" data-open="booking">Записаться</button>
+            </div>
+
+            <div class="doctor-certs">
+              <p class="doctor-certs__label">Фото работ и Сертификаты</p>
+              <div class="doctor-certs__links">
+                <a class="doctor-certs__link" href="https://dodoktor.com/gallery" target="_blank" rel="noopener">
+                  <img src="assets/doctor-photo-icon.svg" alt="" width="18" height="18">
+                  12 Фото
+                </a>
+                <a class="doctor-certs__link" href="https://dodoktor.com/gallery" target="_blank" rel="noopener">
+                  <img src="assets/doctor-photo-icon.svg" alt="" width="18" height="18">
+                  44 Сертификата
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-skills">
+          <p class="doctor-skills__title">Профессиональные навыки</p>
+          <ul>
+            <li>Главный врач цифровой стоматологии «ДоДоктор»</li>
+            <li>Стоматолог - ортопед, хирург, имплантолог</li>
+            <li>Кандидат медицинских наук</li>
+            <li>Доцент кафедры стоматологии НовГУ</li>
+            <li>Обладатель 3 патентов на изобретения в области стоматологии, автор 10 научных статей</li>
+          </ul>
+        </div>
+
+        <div class="doctor-education">
+          <h2 class="doctor-subtitle">Образование и опыт</h2>
+
+          <div class="doctor-education__content">
+            <p class="doctor-education__lead">В 2007 окончил Новгородский государственный университет им. Ярослава Мудрого по специальности «Стоматология».</p>
+
+            <div class="doctor-education__group">
+              <p class="doctor-education__h">Дополнительное образование:</p>
+              <p>Новгородский государственный университет им. Ярослава Мудрого по специальности «Стоматология общей практики» и «Стоматология ортопедическая». Прошел профессиональную переподготовку в ГБОУ ВПО «Смоленская государственная медицинская академия» по программе «Организация здравоохранения и общественное здоровье».</p>
+            </div>
+
+            <div class="doctor-education__group">
+              <p class="doctor-education__h">Область научных и клинических интересов:</p>
+              <p>Эстетическая реабилитация с применением 3D-технологий.</p>
+            </div>
+
+            <div class="doctor-education__group">
+              <p class="doctor-education__h">Повышение квалификации:</p>
+
+              <div class="doctor-qualification-block">
+                <div class="doctor-qualification" id="qualification">
+                  <p>2019 г - стал участником II Профессионального форума "Зуботехническое искусство" (г. Москва).</p>
+                  <p>2019 г - прошел сертификационный курс "Элайнеры VSD. Практическое применение цифровых технологий VSD-system в ортодонтии" в образовательном центре "ПУМПА" (г. Санкт-Петербург).</p>
+                  <p>2018 г - прошел обучение по теме "Несъемное протезирование с опорой на 4 имплантата" в учебном центре "Амрита" (г. Санкт-Петербург).</p>
+                  <p>2018 г - прослушал курс Александра Будовского "Расчет ТРГ как отправная точка диагностики и планирования в тотальном протезировании и ортодонтии".</p>
+                  <p>2018 г - стал участником практического курса "Цифровое моделирование улыбки DSD (digital smile design)" (г. Санкт-Петербург).</p>
+                  <p>2017 г - посетил практический семинар "Алгоритмы адгезионных процессов" (г. Санкт-Петербург).</p>
+                  <p>2016 г - прошел цикл практических занятий по теме: "Восстановление анатомической формы зубов в эстетической реставрации" в студии Эстетической стоматологии Антона Ветчинкина (г. Санкт-Петербург).</p>
+                  <p>2016 г - принял участие в учебном курсе "Искусство художественной фотографии в стоматологии" (г. Москва).</p>
+                  <p>2016 г. - прошел цикл практических занятий по теме: "Восстановление анатомической формы зубов в эстетической реставрации" в студии Эстетической стоматологии Антона Ветчинкина (г. Санкт-Петербург).</p>
+                </div>
+
+                <button class="doctor-more" type="button" id="qualification-more" aria-controls="qualification" aria-expanded="false">Подробнее</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Отзывы -->
+      <section class="doctor-panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" data-doctor-panel="reviews" hidden>
+        <div class="doctor-reviews">
+          <article class="review-card">
+            <div class="review-card__top">
+              <div class="review-card__author">
+                <img class="review-card__avatar" src="assets/review-avatar.png" alt="" width="43" height="43">
+                <div>
+                  <p class="review-card__name">Марина</p>
+                  <p class="review-card__date">30.04.2019г.</p>
+                </div>
+              </div>
+              <div class="review-card__ratings">
+                <img src="assets/prodoktorov.svg" alt="ПроДокторов" width="120" height="14">
+                <span class="review-card__stars" role="img" aria-label="Оценка 4 из 5">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-off.svg" alt="" width="28" height="28">
+                </span>
+              </div>
+            </div>
+
+            <p class="review-card__text">И я хочу выразить свою благодарность замечательному доктору, профессионалу своего дела, Гривкову Алексею Сергеевичу! Благодаря ему я теперь открыто улыбаюсь 🤗 Проделана большая работа длиною в 7 месяцев! И теперь я ещё более счастливый человек!</p>
+
+            <div class="review-card__bottom">
+              <div class="review-card__doctor">
+                <p class="review-card__doctor-label">Отзыв о враче</p>
+                <div class="review-card__doctor-row">
+                  <img class="review-card__doctor-photo" src="assets/doctor-photo.png" alt="" width="43" height="43">
+                  <div>
+                    <p class="review-card__doctor-name">Гривков Алексей Сергеевич</p>
+                    <p class="review-card__doctor-role">врач стоматолог-ортопед-хирург</p>
+                  </div>
+                </div>
+              </div>
+              <a class="review-card__team" href="index.html#doctors">Вся команда специалистов</a>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <div class="review-card__author">
+                <img class="review-card__avatar" src="assets/review-avatar.png" alt="" width="43" height="43">
+                <div>
+                  <p class="review-card__name">Екатерина</p>
+                  <p class="review-card__date">11.06.2024г.</p>
+                </div>
+              </div>
+              <div class="review-card__ratings">
+                <img class="review-card__source--yandex" src="assets/doctor-yandex.svg" alt="Яндекс" width="62" height="18">
+                <span class="review-card__stars" role="img" aria-label="Оценка 4 из 5">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-off.svg" alt="" width="28" height="28">
+                </span>
+              </div>
+            </div>
+
+            <p class="review-card__text">Замечательный специалист! Алексей Сергеевич внимательно выслушал, объяснил каждый этап лечения и помог справиться с волнением. Очень рада, что попала именно к нему.</p>
+
+            <div class="review-card__bottom">
+              <div class="review-card__doctor">
+                <p class="review-card__doctor-label">Отзыв о враче</p>
+                <div class="review-card__doctor-row">
+                  <img class="review-card__doctor-photo" src="assets/doctor-photo.png" alt="" width="43" height="43">
+                  <div>
+                    <p class="review-card__doctor-name">Гривков Алексей Сергеевич</p>
+                    <p class="review-card__doctor-role">врач стоматолог-ортопед-хирург</p>
+                  </div>
+                </div>
+              </div>
+              <a class="review-card__team" href="index.html#doctors">Вся команда специалистов</a>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <div class="review-card__author">
+                <img class="review-card__avatar" src="assets/review-avatar.png" alt="" width="43" height="43">
+                <div>
+                  <p class="review-card__name">Ольга</p>
+                  <p class="review-card__date">18.06.2023г.</p>
+                </div>
+              </div>
+              <div class="review-card__ratings">
+                <img src="assets/prodoktorov.svg" alt="ПроДокторов" width="120" height="14">
+                <span class="review-card__stars" role="img" aria-label="Оценка 4 из 5">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-off.svg" alt="" width="28" height="28">
+                </span>
+              </div>
+            </div>
+
+            <p class="review-card__text">Огромное спасибо всей команде клиники за внимательное отношение и спокойствие на каждом приёме. Всё объяснили, показали на снимках и составили понятный план лечения. Теперь хожу к стоматологу без страха!</p>
+
+            <div class="review-card__bottom">
+              <div class="review-card__doctor">
+                <p class="review-card__doctor-label">Отзыв о враче</p>
+                <div class="review-card__doctor-row">
+                  <img class="review-card__doctor-photo" src="assets/doctor-photo.png" alt="" width="43" height="43">
+                  <div>
+                    <p class="review-card__doctor-name">Гривков Алексей Сергеевич</p>
+                    <p class="review-card__doctor-role">врач стоматолог-ортопед-хирург</p>
+                  </div>
+                </div>
+              </div>
+              <a class="review-card__team" href="index.html#doctors">Вся команда специалистов</a>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <div class="review-card__author">
+                <img class="review-card__avatar" src="assets/review-avatar.png" alt="" width="43" height="43">
+                <div>
+                  <p class="review-card__name">Сергей</p>
+                  <p class="review-card__date">02.11.2022г.</p>
+                </div>
+              </div>
+              <div class="review-card__ratings">
+                <img class="review-card__source--yandex" src="assets/doctor-yandex.svg" alt="Яндекс" width="62" height="18">
+                <span class="review-card__stars" role="img" aria-label="Оценка 4 из 5">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-on.svg" alt="" width="28" height="28">
+                  <img src="assets/icon-star-off.svg" alt="" width="28" height="28">
+                </span>
+              </div>
+            </div>
+
+            <p class="review-card__text">Пришёл с сильной болью, приняли в тот же день. Врач быстро снял неприятные ощущения и подробно рассказал, как лечить зуб дальше. Отдельное спасибо администраторам за заботу и удобное время приёма.</p>
+
+            <div class="review-card__bottom">
+              <div class="review-card__doctor">
+                <p class="review-card__doctor-label">Отзыв о враче</p>
+                <div class="review-card__doctor-row">
+                  <img class="review-card__doctor-photo" src="assets/doctor-photo.png" alt="" width="43" height="43">
+                  <div>
+                    <p class="review-card__doctor-name">Гривков Алексей Сергеевич</p>
+                    <p class="review-card__doctor-role">врач стоматолог-ортопед-хирург</p>
+                  </div>
+                </div>
+              </div>
+              <a class="review-card__team" href="index.html#doctors">Вся команда специалистов</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="doctor-reviews__cta">
+          <button class="doctor-review-cta" type="button" data-open="review">Оставить отзыв</button>
+        </div>
+      </section>
+
+      <!-- Расписание -->
+      <section class="doctor-panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" data-doctor-panel="schedule" hidden>
+        <div class="doctor-schedule">
+          <h2 class="doctor-subtitle">Расписание работы врача</h2>
+          <p class="doctor-schedule__lead">Приём ведётся по чётным и нечётным дням. Свободное время и запись уточняйте у администратора.</p>
+
+          <table class="doctor-table">
+            <thead>
+              <tr>
+                <th scope="col">Врач</th>
+                <th scope="col">Чётные дни</th>
+                <th scope="col">Нечётные дни</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="doctor-table__name">Гривков Алексей Сергеевич</span>
+                  <span class="doctor-table__role">Главный врач, стоматолог - ортопед, хирург, имплантолог</span>
+                </td>
+                <td>15:00 — 20:00</td>
+                <td>08:00 — 13:00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="doctor-review-cta doctor-schedule__cta" type="button" data-open="booking">Записаться на прием</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <nav class="footer__menu" aria-label="Навигация в подвале">
+        <a href="index.html#about">О клинике</a>
+        <a href="index.html#technologies">Технологии</a>
+        <a href="index.html#services">Услуги</a>
+        <a href="index.html#doctors">Наша команда</a>
+        <a href="https://dodoktor.com/gallery">Фото До и После</a>
+        <a href="https://dodoktor.com/price">Цены</a>
+        <a href="index.html#reviews">Отзывы</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+
+      <div class="footer__row footer__row--social">
+        <div class="footer__social">
+          <div class="footer__social-line">
+            <p>Присоединяйтесь к нам в социальных сетях:</p>
+            <div class="footer__social-links">
+              <a href="https://www.youtube.com/@dodoktor" target="_blank" rel="noopener">Ютуб</a>
+              <a href="https://vk.com/dodoktor" target="_blank" rel="noopener">Вконтакте</a>
+              <a href="https://www.instagram.com/dodoktor_vn/" target="_blank" rel="noopener">Инстаграм*</a>
+            </div>
+          </div>
+          <p class="footer__disclaimer">*<em>Принадлежит Meta, признанной экстремистской организацией и запрещенной в РФ</em></p>
+        </div>
+        <div class="footer__phones">
+          <a href="tel:+78162221611">8 (8162) 22-16-11</a>
+          <a href="tel:+79217296012">8 (921) 729-60-12</a>
+        </div>
+      </div>
+
+      <div class="footer__row footer__row--brand">
+        <div class="footer__brand-left">
+          <a class="footer__logo" href="index.html" aria-label="ДоДоктор — на главную">
+            <img src="assets/logo-footer.svg" alt="ДоДоктор. Цифровая стоматология" width="209" height="44" loading="lazy">
+          </a>
+          <span class="footer__divider" aria-hidden="true"></span>
+          <div class="footer__legal">
+            <a href="https://dodoktor.com/legal/">Вся правовая информация</a>
+            <a href="https://dodoktor.com/personal-data/">Политика конфиденциальности</a>
+          </div>
+        </div>
+        <p class="footer__license"><img src="assets/icon-license.svg" alt="" width="28" height="28">Лицензия № ЛО-53-01-001176 от 27.10.2017 г.</p>
+        <a class="footer__sitemap" href="https://dodoktor.com/sitemap.xml">Карта сайта</a>
+      </div>
+
+      <div class="footer__row footer__row--bottom">
+        <p class="footer__copyright">© 2014 - 2023 "До Доктор" Стоматология. Все права защищены.</p>
+        <a class="footer__accessibility" href="https://dodoktor.com/">
+          <img src="assets/icon-eye.svg" alt="" width="24" height="24">Версия для слабовидящих
+        </a>
+        <p class="footer__studio"><img src="assets/studio-logo.svg" alt="" width="31" height="31"><span>Разработано в студии: <a href="https://artgorka.ru/" target="_blank" rel="noopener">Арт Горка</a>.</span></p>
+      </div>
+    </div>
+    <p class="footer__attention">Имеются противопоказания.Проконсультируйтесь со специалистом.</p>
+  </footer>
+
+  <!-- Меню -->
+  <dialog class="menu-dialog" id="menu-dialog" aria-label="Меню сайта">
+    <div class="menu__inner">
+      <div class="menu__top">
+        <a class="menu__logo" href="index.html" aria-label="ДоДоктор — на главную">
+          <img src="assets/logo.svg" alt="ДоДоктор. Цифровая стоматология" width="209" height="44">
+        </a>
+        <button class="dialog__close dialog__close--light" type="button" data-close aria-label="Закрыть меню">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <nav class="menu__nav" aria-label="Навигация">
+        <a href="index.html#services">Услуги</a>
+        <a href="https://dodoktor.com/price">Цены</a>
+        <a href="index.html#technologies">Технологии</a>
+        <a href="https://dodoktor.com/gallery">До и после</a>
+        <span class="menu__nav-sep" aria-hidden="true"></span>
+        <a href="index.html#about">О клинике</a>
+        <a href="index.html#doctors">Наша команда</a>
+        <a href="index.html#reviews">Отзывы</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+
+      <div class="menu__footer">
+        <a class="menu__phone" href="tel:+78162221611">
+          <img src="assets/icon-phone.svg" alt="" width="24" height="24">
+          22-16-11
+        </a>
+        <button class="btn btn--glass menu__cta" type="button" data-open="callback"><span>Перезвоните мне</span></button>
+        <div class="menu__socials" role="group" aria-label="Социальные сети">
+          <a href="https://www.youtube.com/@dodoktor" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/icon-youtube.svg" alt="" width="28" height="28"></a>
+          <a href="https://vk.com/dodoktor" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="assets/icon-vk.svg" alt="" width="28" height="28"></a>
+          <a href="https://www.instagram.com/dodoktor_vn/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icon-instagram.svg" alt="" width="28" height="28"></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Запись на приём -->
+  <dialog class="dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog__surface">
+      <button class="dialog__close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="dialog__body" data-state="form">
+        <span class="dialog__kicker">ДоДоктор</span>
+        <h2 class="dialog__title" id="booking-title">Записаться на приём</h2>
+        <p class="dialog__lead">Оставьте контакты — администратор перезвонит, уточнит запрос и подберёт удобное время.</p>
+
+        <form class="form" id="booking-form" novalidate>
+          <label class="field">
+            <span class="field__label">Как к вам обращаться</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Ваше имя" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Телефон</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Направление</span>
+            <select name="service">
+              <option value="">Помогите выбрать</option>
+              <option>Лечение зуба</option>
+              <option>Протезирование</option>
+              <option>Имплантация</option>
+              <option>Исправление прикуса</option>
+              <option>Отбеливание и эстетика</option>
+              <option>Детский приём</option>
+              <option>Консультация и диагностика</option>
+            </select>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен с <a href="https://dodoktor.com/personal-data/" target="_blank" rel="noopener">обработкой персональных данных</a></span>
+          </label>
+          <button class="btn btn--submit" type="submit">Отправить заявку</button>
+          <p class="form__note">Демонстрационный прототип: данные не отправляются.</p>
+        </form>
+
+        <div class="dialog__success" role="status" aria-live="polite" hidden>
+          <span class="dialog__success-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M9 16.5 14 21l9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Спасибо!</h3>
+          <p>В реальной форме заявка уйдёт администратору, и он свяжется с вами.</p>
+          <button class="btn btn--submit" type="button" data-close>Хорошо</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Обратный звонок -->
+  <dialog class="dialog" id="callback-dialog" aria-labelledby="callback-title">
+    <div class="dialog__surface">
+      <button class="dialog__close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="dialog__body" data-state="form">
+        <span class="dialog__kicker">ДоДоктор</span>
+        <h2 class="dialog__title" id="callback-title">Перезвоните мне</h2>
+        <p class="dialog__lead">Оставьте номер — ответим на вопросы и поможем выбрать врача.</p>
+
+        <form class="form" id="callback-form" novalidate>
+          <label class="field">
+            <span class="field__label">Телефон</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен с <a href="https://dodoktor.com/personal-data/" target="_blank" rel="noopener">обработкой персональных данных</a></span>
+          </label>
+          <button class="btn btn--submit" type="submit">Жду звонка</button>
+          <p class="form__note">Демонстрационный прототип: данные не отправляются.</p>
+        </form>
+
+        <div class="dialog__success" role="status" aria-live="polite" hidden>
+          <span class="dialog__success-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M9 16.5 14 21l9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Спасибо!</h3>
+          <p>В реальной форме номер уйдёт администратору, и он перезвонит.</p>
+          <button class="btn btn--submit" type="button" data-close>Хорошо</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Новый отзыв -->
+  <dialog class="dialog dialog--review" id="review-dialog" aria-labelledby="review-title">
+    <div class="dialog__surface">
+      <button class="dialog__close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="dialog__body">
+        <span class="dialog__kicker">ДоДоктор</span>
+        <h2 class="dialog__title" id="review-title">Оставить отзыв</h2>
+        <p class="dialog__lead">Расскажите, как прошёл приём. Ваш отзыв поможет другим пациентам выбрать врача.</p>
+
+        <form class="form review-form" id="review-form" novalidate>
+          <label class="field">
+            <span class="field__label">Ваше имя</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Укажите ваше имя*" required>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Телефон</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Номер телефона*" required>
+          </label>
+
+          <div class="field">
+            <span class="field__label">Врач</span>
+            <div class="review-form__doctor">
+              <img src="assets/doctor-photo.png" alt="" width="36" height="36">
+              <div>
+                <span class="review-form__doctor-name">Гривков Алексей Сергеевич</span>
+                <span class="review-form__doctor-role">Главный врач, стоматолог-ортопед</span>
+              </div>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Отзыв</span>
+            <textarea name="text" rows="4" placeholder="Напишите отзыв*" required></textarea>
+          </label>
+
+          <div class="review-form__rate">
+            <span class="field__label">Оценка</span>
+            <div class="review-form__rate-row">
+              <div class="review-stars" role="group" aria-label="Оценка от 1 до 5">
+                <button class="review-stars__item" type="button" data-rating="1" aria-label="Оценка 1 из 5"><img src="assets/icon-star-off.svg" alt="" width="28" height="28"></button>
+                <button class="review-stars__item" type="button" data-rating="2" aria-label="Оценка 2 из 5"><img src="assets/icon-star-off.svg" alt="" width="28" height="28"></button>
+                <button class="review-stars__item" type="button" data-rating="3" aria-label="Оценка 3 из 5"><img src="assets/icon-star-off.svg" alt="" width="28" height="28"></button>
+                <button class="review-stars__item" type="button" data-rating="4" aria-label="Оценка 4 из 5"><img src="assets/icon-star-off.svg" alt="" width="28" height="28"></button>
+                <button class="review-stars__item" type="button" data-rating="5" aria-label="Оценка 5 из 5"><img src="assets/icon-star-off.svg" alt="" width="28" height="28"></button>
+              </div>
+              <span class="review-form__rate-value">0/5</span>
+            </div>
+            <input type="hidden" name="rating" value="">
+            <p class="review-form__hint">Поставьте оценку сервису и уровню обслуживания цифровой стоматологии «ДоДоктор».</p>
+            <p class="review-form__error" id="review-rating-error" hidden>Пожалуйста, поставьте оценку.</p>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>Я ознакомлен с <a href="https://dodoktor.com/personal-data/" target="_blank" rel="noopener">обработкой персональных данных</a> и согласен с <a href="https://dodoktor.com/privacy-policy/" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+          </label>
+
+          <button class="btn btn--submit" type="submit">Оставить отзыв</button>
+          <p class="form__note">Демонстрационный прототип: отзыв не отправляется.</p>
+        </form>
+
+        <div class="dialog__success" role="status" aria-live="polite" hidden>
+          <span class="dialog__success-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M9 16.5 14 21l9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Спасибо!</h3>
+          <p>В реальной форме отзыв уйдёт администратору и появится на сайте после проверки.</p>
+          <button class="btn btn--submit" type="button" data-close>Хорошо</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+  <script src="doctor.js"></script>
+</body>
+</html>

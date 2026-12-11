@@ -10,5 +10,11 @@ window.PRESENTATION_CONFIG = {
       desktopPath: "../index.html",
       mobileMode: "unavailable",
     },
+    {
+      id: "doctor",
+      title: "Страница врача",
+      desktopPath: "../doctor.html",
+      mobileMode: "unavailable",
+    },
   ],
 };

@@ -1,0 +1,878 @@
+/* =========================================================
+   ДоДоктор — страница врача
+   ========================================================= */
+
+.doctor-page {
+  background: #e7eaf9;
+}
+
+.doctor-page .skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #245698;
+  font-weight: 600;
+}
+
+/* ---------- Шапка ---------- */
+
+.doctor-header {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #245698 0%, #3273ca 100%);
+  color: #ffffff;
+}
+
+.doctor-header__tooth {
+  position: absolute;
+  top: 0;
+  right: 30px;
+  width: auto;
+  max-width: none;
+  height: 760px;
+  opacity: 0.38;
+  mix-blend-mode: lighten;
+  transform: rotate(7deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.doctor-header__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 27, 27, 0.05);
+  pointer-events: none;
+}
+
+.doctor-header__inner {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 80px), 1110px);
+  height: 100%;
+  margin: 0 auto;
+}
+
+.doctor-top {
+  position: absolute;
+  top: 74px;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.doctor-top__left {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  min-width: 0;
+}
+
+.doctor-logo {
+  display: block;
+  flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+
+.doctor-logo img {
+  display: block;
+  width: 209px;
+  height: 44px;
+}
+
+.doctor-logo:hover {
+  opacity: 0.86;
+}
+
+.doctor-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.doctor-phone img {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.doctor-phone:hover {
+  color: #e9f3ff;
+}
+
+.doctor-socials {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.doctor-socials a {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.doctor-socials img {
+  display: block;
+  max-width: 32px;
+  max-height: 32px;
+}
+
+.doctor-socials a:hover {
+  transform: translateY(-2px);
+  opacity: 0.82;
+}
+
+.doctor-top__right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-shrink: 0;
+}
+
+.doctor-icon-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #4380d1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.doctor-icon-button img {
+  display: block;
+}
+
+.doctor-icon-button:hover {
+  background: #f2f7ff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(8, 28, 56, 0.16);
+}
+
+.doctor-icon-button:active {
+  transform: translateY(0);
+}
+
+.doctor-icon-button:focus-visible {
+  outline: 2px solid #b6d5ff;
+  outline-offset: 2px;
+}
+
+.doctor-crumbs {
+  position: absolute;
+  top: 182px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #b6d5ff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.doctor-crumbs a,
+.doctor-crumbs span {
+  padding: 8px 0 9px;
+  color: #b6d5ff;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.doctor-crumbs a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doctor-crumbs span[aria-current="page"] {
+  color: #ffffff;
+}
+
+.doctor-crumbs img {
+  display: block;
+  width: 5.5px;
+  height: 9.5px;
+}
+
+.doctor-hero-bottom {
+  position: absolute;
+  right: 0;
+  bottom: 42px;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.doctor-title {
+  flex: 1;
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.44px;
+  text-transform: uppercase;
+}
+
+.doctor-cta {
+  flex: 0 0 255px;
+  height: 60px;
+}
+
+/* ---------- Вкладки ---------- */
+
+.doctor-tabs {
+  background: #dadef2;
+}
+
+.doctor-tabs__inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(calc(100% - 80px), 1110px);
+  height: 78px;
+  margin: 0 auto;
+}
+
+.doctor-tab {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #4380d1;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.doctor-tab:hover {
+  background: #4380d1;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(36, 86, 152, 0.16);
+}
+
+.doctor-tab.is-active {
+  background: #8990ce;
+  color: #e9f3ff;
+}
+
+.doctor-tab.is-active:hover {
+  background: #8990ce;
+  color: #e9f3ff;
+  transform: none;
+  box-shadow: none;
+}
+
+.doctor-tab:focus-visible {
+  outline: 2px solid #316cb9;
+  outline-offset: 2px;
+}
+
+/* ---------- Контент ---------- */
+
+.doctor-main {
+  background: #e7eaf9;
+  color: #323d51;
+}
+
+.doctor-main__inner {
+  width: min(calc(100% - 80px), 1110px);
+  margin: 0 auto;
+  padding: 68px 0 90px;
+}
+
+.doctor-panel {
+  width: 825px;
+  max-width: 100%;
+  min-height: 1625px;
+}
+
+.doctor-panel[hidden] {
+  display: none;
+}
+
+/* Карточка врача */
+
+.doctor-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.doctor-info__photo {
+  flex: 0 0 255px;
+  width: 255px;
+  height: 255px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #dadef2;
+}
+
+.doctor-info__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.8;
+}
+
+.doctor-info__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 540px;
+  max-width: 100%;
+  height: 255px;
+}
+
+.doctor-info__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.doctor-info__name {
+  margin: 0;
+  color: #1b1b1b;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.doctor-info__role {
+  margin: 4px 0 0;
+  color: #606c82;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.doctor-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4380d1;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.doctor-link:hover {
+  color: #245698;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doctor-certs__label {
+  margin: 0 0 12px;
+  color: #606c82;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.doctor-certs__links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.doctor-certs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #4380d1;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.doctor-certs__link img {
+  width: 18px;
+  height: 18px;
+}
+
+.doctor-certs__link:hover {
+  color: #245698;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Навыки */
+
+.doctor-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 30px;
+  border: 1.5px solid #d3d8f0;
+  border-radius: 18px;
+}
+
+.doctor-skills__title {
+  margin: 0;
+  color: #1b1b1b;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.doctor-skills ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-left: 25.5px;
+  color: #1b1b1b;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.doctor-skills li {
+  padding-left: 2px;
+}
+
+.doctor-skills li::marker {
+  color: #1b1b1b;
+}
+
+/* Образование */
+
+.doctor-education {
+  margin-top: 44px;
+}
+
+.doctor-subtitle {
+  margin: 0 0 20px;
+  color: #1b1b1b;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.doctor-education__content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 825px;
+  max-width: 100%;
+  color: #1b1b1b;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.doctor-education__content p {
+  margin: 0;
+}
+
+.doctor-education__lead {
+  font-weight: 600;
+}
+
+.doctor-education__group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.doctor-education__h {
+  font-weight: 600;
+}
+
+.doctor-qualification {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 550px;
+  overflow: hidden;
+  color: #323d51;
+  transition: max-height 0.35s ease;
+}
+
+.doctor-qualification:not(.is-expanded)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 70px;
+  background: linear-gradient(rgba(231, 234, 249, 0), #e7eaf9);
+  pointer-events: none;
+}
+
+.doctor-qualification.is-expanded {
+  max-height: none;
+}
+
+.doctor-more {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4380d1;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.doctor-more:hover {
+  color: #245698;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Отзывы */
+
+.doctor-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.doctor-reviews .review-card {
+  flex: none;
+  width: 100%;
+  min-height: 326px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.review-card__ratings > img.review-card__source--yandex {
+  width: 62px;
+  height: 18px;
+}
+
+.doctor-reviews__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.doctor-review-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 255px;
+  min-height: 38px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #4380d1;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.1s ease-in, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.doctor-review-cta:hover {
+  background: #245698;
+  box-shadow: 0 10px 24px rgba(36, 86, 152, 0.2);
+}
+
+.doctor-review-cta:active {
+  transform: translateY(1px);
+}
+
+.doctor-review-cta:focus-visible {
+  outline: 2px solid #316cb9;
+  outline-offset: 2px;
+}
+
+/* Расписание */
+
+.doctor-schedule {
+  padding: 30px;
+  border: 1.5px solid #d3d8f0;
+  border-radius: 18px;
+}
+
+.doctor-schedule .doctor-subtitle {
+  margin-bottom: 12px;
+}
+
+.doctor-schedule__lead {
+  margin: 0 0 24px;
+  color: #606c82;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.doctor-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.doctor-table th,
+.doctor-table td {
+  width: 22.5%;
+}
+
+.doctor-table th:first-child,
+.doctor-table td:first-child {
+  width: 55%;
+}
+
+.doctor-table th {
+  padding: 14px 18px;
+  background: #dadef2;
+  color: #323d51;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.doctor-table th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.doctor-table th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.doctor-table td {
+  padding: 18px;
+  border-top: 1px solid #d3d8f0;
+  color: #323d51;
+  vertical-align: top;
+}
+
+.doctor-table__name {
+  display: block;
+  color: #1b1b1b;
+  font-weight: 600;
+}
+
+.doctor-table__role {
+  display: block;
+  margin-top: 6px;
+  color: #606c82;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.doctor-schedule__cta {
+  margin-top: 30px;
+}
+
+/* ---------- Форма отзыва ---------- */
+
+.dialog--review {
+  width: min(560px, calc(100vw - 32px));
+}
+
+@keyframes doctor-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes doctor-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.doctor-page .dialog[open] {
+  animation: doctor-dialog-in 0.24s ease both;
+}
+
+.doctor-page .dialog[open]::backdrop {
+  animation: doctor-backdrop-in 0.24s ease both;
+}
+
+.review-form__doctor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #d6e2f0;
+  border-radius: 10px;
+  background: #f8fbff;
+}
+
+.review-form__doctor img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #dadef2;
+}
+
+.review-form__doctor-name {
+  display: block;
+  color: #132f55;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.review-form__doctor-role {
+  display: block;
+  margin-top: 2px;
+  color: #606c82;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.review-form .field textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 12px 14px;
+  border: 1px solid #d6e2f0;
+  border-radius: 10px;
+  background: #f8fbff;
+  color: #132f55;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.review-form .field textarea::placeholder {
+  color: #62748a;
+}
+
+.review-form .field textarea:focus {
+  border-color: var(--blue-500);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(50, 115, 202, 0.14);
+}
+
+.review-form__rate {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-form__rate-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-stars__item {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.review-stars__item img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
+}
+
+.review-stars__item:hover img {
+  transform: scale(1.2);
+}
+
+.review-stars__item:focus-visible {
+  outline: 2px solid #4380d1;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.review-form__rate-value {
+  color: #4380d1;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.review-form__hint {
+  margin: 0;
+  color: #60748a;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.review-form__error {
+  margin: 0;
+  color: #c0392b;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.review-form__error[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .doctor-info__photo {
+    transition: background 0.3s ease;
+  }
+
+  .doctor-info__photo:hover {
+    background: #d3d8f0;
+  }
+}

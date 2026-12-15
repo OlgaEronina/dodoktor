@@ -1210,64 +1210,52 @@ button.header__search {
     padding-top: clamp(18px, 3.4vh, 44px);
   }
 
+  /* Обновлённое меню из макета остаётся двухрядным и видимым на ноутбуках
+     и в превью презентации: не скрываем пункты, а постепенно уплотняем. */
   .header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 54px;
-  }
-
-  .header__logo {
-    width: 209px;
-    margin-right: 0;
+    row-gap: 16px;
+    column-gap: 20px;
   }
 
   .header__nav {
-    display: flex;
-    gap: 0;
-    margin-left: auto;
-    justify-self: auto;
+    gap: 18px;
   }
 
   .header__nav-group {
-    display: none;
+    gap: 18px;
+  }
+
+  .header__nav-group a {
+    font-size: 15px;
   }
 
   .header__search {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
     margin-left: 0;
   }
 
-  .header__search img {
-    width: 22px;
-    height: 22px;
+  .header__contacts {
+    gap: 18px;
   }
 
-  .header__aside {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    justify-self: auto;
-  }
-
-  .header__contacts,
   .header__meta {
-    display: contents;
+    gap: 20px;
   }
 
-  .header__socials {
-    display: none;
+  .header__phone {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .header__phone img {
+    width: 28px;
+    height: 28px;
   }
 
   .header__cta {
-    order: 2;
-    margin-left: 0;
-  }
-
-  .header__burger {
-    display: grid;
+    min-width: 190px;
+    height: 48px;
+    padding: 0 24px;
+    font-size: 16px;
   }
 
   .hero__main {
@@ -1368,14 +1356,175 @@ button.header__search {
   }
 }
 
+@media (max-width: 1099px) {
+  .header {
+    row-gap: 14px;
+    column-gap: 16px;
+  }
+
+  .header__logo {
+    width: 180px;
+  }
+
+  .header__nav {
+    gap: 14px;
+  }
+
+  .header__nav-group {
+    gap: 14px;
+  }
+
+  .header__nav-group a {
+    font-size: 14px;
+  }
+
+  .header__search {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  .header__search img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header__contacts {
+    gap: 14px;
+  }
+
+  .header__meta {
+    gap: 16px;
+  }
+
+  .header__phone {
+    gap: 4px;
+    font-size: 15px;
+    min-height: 40px;
+  }
+
+  .header__phone img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .header__cta {
+    min-width: 170px;
+    height: 44px;
+    padding: 0 20px;
+    font-size: 14px;
+    border-radius: 14px;
+  }
+
+  .header__socials {
+    gap: 12px;
+  }
+
+  .header__socials a,
+  .header__socials img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header__burger {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border-radius: 14px;
+  }
+
+  .header__burger img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 @media (max-width: 899px) {
   .shell {
     width: min(calc(100% - 80px), var(--shell-max));
     padding-top: 18px;
   }
 
+  .header {
+    row-gap: 10px;
+    column-gap: 10px;
+  }
+
+  .header__logo {
+    width: 150px;
+  }
+
+  .header__nav {
+    gap: 8px;
+  }
+
+  .header__nav-group {
+    gap: 8px;
+  }
+
+  .header__nav-group a {
+    min-height: 24px;
+    font-size: 11.5px;
+  }
+
+  .header__search {
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
+  }
+
+  .header__search img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header__contacts {
+    gap: 8px;
+  }
+
+  .header__meta {
+    gap: 10px;
+  }
+
+  .header__phone {
+    gap: 3px;
+    font-size: 13px;
+    min-height: 34px;
+  }
+
+  .header__phone img {
+    width: 20px;
+    height: 20px;
+  }
+
   .header__cta {
-    display: none;
+    min-width: 138px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    border-radius: 12px;
+  }
+
+  .header__socials {
+    gap: 7px;
+  }
+
+  .header__socials a,
+  .header__socials img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header__burger {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 12px;
+  }
+
+  .header__burger img {
+    width: 22px;
+    height: 22px;
   }
 
   .hero__main {
@@ -1390,6 +1539,128 @@ button.header__search {
     right: -4%;
     width: 55%;
     opacity: 0.18;
+  }
+}
+
+@media (max-width: 760px) {
+  .header__logo {
+    width: 136px;
+  }
+
+  .header__nav {
+    gap: 4px;
+  }
+
+  .header__nav-group {
+    gap: 4px;
+  }
+
+  .header__nav-group a {
+    font-size: 10px;
+  }
+
+  .header__search {
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
+  }
+
+  .header__search img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header__meta {
+    gap: 7px;
+  }
+
+  .header__socials {
+    gap: 5px;
+  }
+
+  .header__socials a,
+  .header__socials img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .header__burger {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    border-radius: 10px;
+  }
+
+  .header__burger img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header__phone {
+    font-size: 12px;
+  }
+
+  .header__phone img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header__cta {
+    min-width: 112px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+}
+
+/* На совсем узких экранах меню сворачивается в бургер */
+@media (max-width: 599px) {
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+  }
+
+  .header__nav {
+    gap: 0;
+    margin-left: auto;
+  }
+
+  .header__nav-group {
+    display: none;
+  }
+
+  .header__search {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .header__search img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .header__contacts,
+  .header__meta {
+    display: contents;
+  }
+
+  .header__socials {
+    display: none;
+  }
+
+  .header__cta {
+    display: none;
+  }
+
+  .header__burger {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
   }
 }
 
@@ -2375,6 +2646,35 @@ button.header__search {
 .review-card__ratings > img {
   width: 120px;
   height: 14px;
+}
+
+.review-card__source-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border-radius: 4px;
+  line-height: 0;
+  transition: opacity var(--transition);
+}
+
+.review-card__source-link:hover {
+  opacity: 0.78;
+}
+
+.review-card__source-link:focus-visible {
+  outline: 2px solid #316cb9;
+  outline-offset: 3px;
+}
+
+.review-card__source-link img {
+  display: block;
+  width: 120px;
+  height: 14px;
+}
+
+.review-card__source-link img.review-card__source--yandex {
+  width: 62px;
+  height: 18px;
 }
 
 .review-card__stars {

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>ДоДоктор — презентация</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="presentation.css?v=2">
+  <link rel="stylesheet" href="presentation.css?v=8">
 </head>
 <body>
   <div class="app">
@@ -38,6 +38,18 @@
         </div>
 
         <div class="toolbar__actions">
+          <button class="notes-toggle" type="button" id="notes-btn" aria-pressed="false" aria-controls="notes-panel" title="Показать пояснения" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6h12M8 12h12M8 18h7"></path>
+              <circle cx="4" cy="6" r="1"></circle>
+              <circle cx="4" cy="12" r="1"></circle>
+              <circle cx="4" cy="18" r="1"></circle>
+            </svg>
+            <span class="notes-toggle__text">Пояснения</span>
+            <span class="notes-toggle__count" id="notes-count">0</span>
+          </button>
+          <span class="toolbar__divider" aria-hidden="true"></span>
+
           <div class="switch" role="group" aria-label="Режим просмотра">
             <button class="switch__btn" type="button" data-mode="desktop" aria-pressed="true" aria-label="Компьютер" title="Компьютер">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -108,9 +120,97 @@
         <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
       </main>
     </div>
+
+    <aside class="notes-panel" id="notes-panel" aria-label="Комментарии к странице" hidden>
+      <div class="notes-resize" id="notes-resize" role="separator" aria-orientation="vertical" aria-label="Изменить ширину панели комментариев" aria-valuemin="280" aria-valuemax="560" aria-valuenow="324" tabindex="0" title="Потяните, чтобы изменить ширину. Двойной клик — сбросить">
+        <span class="notes-resize__grip" aria-hidden="true"></span>
+      </div>
+      <header class="notes-panel__head">
+        <div class="notes-panel__heading">
+          <h3 class="notes-panel__title" id="notes-panel-title">Комментарии</h3>
+        </div>
+        <button class="icon-btn notes-panel__close" type="button" id="notes-close" aria-label="Свернуть панель комментариев" title="Свернуть панель комментариев">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6"></path>
+          </svg>
+        </button>
+      </header>
+
+      <p class="notes-panel__summary" id="notes-summary"></p>
+
+      <form class="notes-editor" id="notes-editor" novalidate hidden>
+        <p class="notes-editor__eyebrow" id="notes-editor-eyebrow">Комментарий</p>
+        <h4 class="notes-editor__title" id="notes-editor-heading">Редактирование комментария</h4>
+        <label class="notes-editor__field">
+          <span class="notes-editor__label">Тип</span>
+          <select class="notes-editor__select" id="notes-editor-tag"></select>
+        </label>
+        <label class="notes-editor__field">
+          <span class="notes-editor__label">Заголовок</span>
+          <input class="notes-editor__input" id="notes-editor-title" type="text" maxlength="90" autocomplete="off" placeholder="Коротко о сути">
+        </label>
+        <label class="notes-editor__field">
+          <span class="notes-editor__label">Текст комментария</span>
+          <textarea class="notes-editor__textarea" id="notes-editor-text" rows="5" maxlength="700" placeholder="Что изменилось и зачем"></textarea>
+        </label>
+        <p class="notes-editor__error" id="notes-editor-error" role="alert" hidden></p>
+        <div class="notes-editor__actions">
+          <button class="btn" type="submit" id="notes-editor-save">Сохранить</button>
+          <button class="btn btn--ghost" type="button" id="notes-editor-cancel">Отмена</button>
+        </div>
+        <button class="notes-editor__delete" type="button" id="notes-editor-delete" hidden>Удалить комментарий</button>
+      </form>
+
+      <div class="notes-picker" id="notes-picker" hidden>
+        <p class="notes-picker__eyebrow">Новый комментарий</p>
+        <p class="notes-picker__title">Выберите блок на странице</p>
+        <p class="notes-picker__text">Наведите курсор на страницу и кликните по области, к которой нужно добавить комментарий. Подсветка покажет выбранный элемент.</p>
+        <button class="btn btn--ghost" type="button" id="notes-picker-cancel">Отменить выбор</button>
+      </div>
+
+      <div class="notes-panel__list" id="notes-list"></div>
+
+      <div class="notes-panel__foot" id="notes-foot">
+        <button class="notes-tour-btn" type="button" id="notes-tour-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 5v14l11-7Z"></path>
+          </svg>
+          Провести экскурсию
+        </button>
+        <button class="notes-add-btn" type="button" id="notes-add-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          Добавить комментарий
+        </button>
+      </div>
+
+      <div class="notes-tour" id="notes-tour" role="region" aria-label="Экскурсия по странице" aria-live="polite" hidden>
+        <p class="notes-tour__progress" id="notes-tour-progress"></p>
+        <p class="notes-tour__tag" id="notes-tour-tag"></p>
+        <h4 class="notes-tour__title" id="notes-tour-title"></h4>
+        <p class="notes-tour__text" id="notes-tour-text"></p>
+        <div class="notes-tour__actions">
+          <button class="btn btn--ghost" type="button" id="notes-tour-prev">Назад</button>
+          <button class="btn" type="button" id="notes-tour-next">Далее</button>
+        </div>
+        <button class="notes-tour__exit" type="button" id="notes-tour-exit">Выйти из экскурсии</button>
+      </div>
+    </aside>
+
+    <button class="notes-open" type="button" id="notes-open" aria-label="Открыть комментарии" aria-controls="notes-panel" title="Открыть комментарии" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 6h12M8 12h12M8 18h7"></path>
+        <circle cx="4" cy="6" r="1"></circle>
+        <circle cx="4" cy="12" r="1"></circle>
+        <circle cx="4" cy="18" r="1"></circle>
+      </svg>
+      <span class="notes-open__text">Пояснения</span>
+      <span class="notes-open__count" id="notes-open-count">0</span>
+    </button>
   </div>
 
-  <script src="presentation.config.js?v=2"></script>
-  <script src="presentation.js?v=2"></script>
+  <script src="presentation.config.js?v=8"></script>
+  <script src="presentation.js?v=8"></script>
 </body>
 </html>

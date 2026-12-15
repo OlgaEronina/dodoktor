@@ -580,11 +580,6 @@
   background: rgba(255, 255, 255, 0.3);
 }
 
-.review-card__ratings > img.review-card__source--yandex {
-  width: 62px;
-  height: 18px;
-}
-
 .doctor-reviews__cta {
   display: flex;
   justify-content: center;

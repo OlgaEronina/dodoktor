@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Source+Sans+Pro:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="doctor.css">
   <link rel="stylesheet" href="fixed-menu.css">
 </head>
@@ -480,54 +480,127 @@
   </dialog>
 
   <!-- Запись на приём -->
-  <dialog class="dialog" id="booking-dialog" aria-labelledby="booking-title">
+  <dialog class="dialog dialog--booking" id="booking-dialog" aria-labelledby="booking-title">
     <div class="dialog__surface">
       <button class="dialog__close" type="button" data-close aria-label="Закрыть">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
 
       <div class="dialog__body" data-state="form">
-        <span class="dialog__kicker">ДоДоктор</span>
+        <span class="dialog__kicker">Онлайн-запись</span>
         <h2 class="dialog__title" id="booking-title">Записаться на приём</h2>
-        <p class="dialog__lead">Оставьте контакты — администратор перезвонит, уточнит запрос и подберёт удобное время.</p>
+        <p class="dialog__lead">Выберите удобный день и время приёма — администратор перезвонит и подтвердит запись.</p>
 
-        <form class="form" id="booking-form" novalidate>
-          <label class="field">
-            <span class="field__label">Как к вам обращаться</span>
-            <input type="text" name="name" autocomplete="name" placeholder="Ваше имя" required>
-          </label>
-          <label class="field">
-            <span class="field__label">Телефон</span>
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
-          </label>
-          <label class="field">
-            <span class="field__label">Направление</span>
-            <select name="service">
-              <option value="">Помогите выбрать</option>
-              <option>Лечение зуба</option>
-              <option>Протезирование</option>
-              <option>Имплантация</option>
-              <option>Исправление прикуса</option>
-              <option>Отбеливание и эстетика</option>
-              <option>Детский приём</option>
-              <option>Консультация и диагностика</option>
-            </select>
-          </label>
-          <label class="consent">
-            <input type="checkbox" name="consent" required>
-            <span>Согласен с <a href="https://dodoktor.com/personal-data/" target="_blank" rel="noopener">обработкой персональных данных</a></span>
-          </label>
-          <button class="btn btn--submit" type="submit">Отправить заявку</button>
-          <p class="form__note">Демонстрационный прототип: данные не отправляются.</p>
-        </form>
+        <ol class="booking-steps" aria-label="Шаги онлайн-записи">
+          <li class="booking-steps__item is-active" data-booking-step-indicator="1" aria-current="step"><span class="booking-steps__num">1</span><span>Дата и время</span></li>
+          <li class="booking-steps__item" data-booking-step-indicator="2"><span class="booking-steps__num">2</span><span>Контакты</span></li>
+          <li class="booking-steps__item" data-booking-step-indicator="3"><span class="booking-steps__num">3</span><span>Готово</span></li>
+        </ol>
 
-        <div class="dialog__success" role="status" aria-live="polite" hidden>
+        <div class="booking-doctor">
+          <img class="booking-doctor__photo" src="assets/doctor-photo.png" alt="" width="44" height="44">
+          <div class="booking-doctor__body">
+            <span class="booking-doctor__name">Гривков Алексей Сергеевич</span>
+            <span class="booking-doctor__role">Главный врач, стоматолог-ортопед, кандидат медицинских наук</span>
+          </div>
+        </div>
+
+        <div class="booking-step" data-booking-step="1">
+          <div class="booking-week">
+            <button class="booking-week__nav" type="button" data-booking-week="-1" aria-label="Предыдущая неделя">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="booking-week__label" data-booking-week-label aria-live="polite"></p>
+            <button class="booking-week__nav" type="button" data-booking-week="1" aria-label="Следующая неделя">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="booking-days" data-booking-days role="group" aria-label="Дни недели"></div>
+
+          <div class="booking-slots">
+            <div class="booking-slots__head">
+              <p class="booking-slots__title" data-booking-slots-title>Свободное время</p>
+              <span class="booking-slots__date" data-booking-slots-date></span>
+            </div>
+            <div class="booking-slots__grid" data-booking-slots role="group" aria-label="Время приёма"></div>
+            <p class="booking__error" data-booking-error role="alert" hidden></p>
+          </div>
+
+          <div class="booking-legend" aria-label="Обозначения дней">
+            <span class="booking-legend__item booking-legend__item--free">Свободно</span>
+            <span class="booking-legend__item booking-legend__item--busy">Мест нет</span>
+            <span class="booking-legend__item booking-legend__item--off">Недоступно</span>
+          </div>
+
+          <div class="booking-actions">
+            <p class="booking-actions__hint" data-booking-hint>Выберите время приёма</p>
+            <button class="btn btn--submit booking-next" type="button" data-booking-next>Далее</button>
+          </div>
+        </div>
+
+        <div class="booking-step" data-booking-step="2" hidden>
+          <div class="booking-summary">
+            <div class="booking-summary__row">
+              <span class="booking-summary__label">Дата</span>
+              <strong class="booking-summary__value" data-booking-summary-date></strong>
+            </div>
+            <div class="booking-summary__row">
+              <span class="booking-summary__label">Время</span>
+              <strong class="booking-summary__value" data-booking-summary-time></strong>
+            </div>
+            <button class="booking-summary__edit" type="button" data-booking-edit>Изменить</button>
+          </div>
+
+          <form class="form" id="booking-form" novalidate>
+            <label class="field">
+              <span class="field__label">Как к вам обращаться</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Ваше имя" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Телефон</span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Направление</span>
+              <select name="service">
+                <option value="">Помогите выбрать</option>
+                <option>Лечение зуба</option>
+                <option>Протезирование</option>
+                <option>Имплантация</option>
+                <option>Исправление прикуса</option>
+                <option>Отбеливание и эстетика</option>
+                <option>Детский приём</option>
+                <option>Консультация и диагностика</option>
+              </select>
+            </label>
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>Согласен с <a href="https://dodoktor.com/personal-data/" target="_blank" rel="noopener">обработкой персональных данных</a></span>
+            </label>
+            <button class="btn btn--submit" type="submit">Записаться на приём</button>
+            <p class="form__note">Демонстрационный прототип: данные не отправляются.</p>
+          </form>
+        </div>
+
+        <div class="dialog__success booking-success" data-booking-step="3" role="status" aria-live="polite" hidden>
           <span class="dialog__success-icon" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none"><path d="M9 16.5 14 21l9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <h3>Спасибо!</h3>
-          <p>В реальной форме заявка уйдёт администратору, и он свяжется с вами.</p>
-          <button class="btn btn--submit" type="button" data-close>Хорошо</button>
+          <h3>Вы записаны!</h3>
+          <p>Администратор перезвонит для подтверждения записи.</p>
+          <div class="booking-ticket">
+            <div class="booking-ticket__row">
+              <span class="booking-ticket__label">Дата</span>
+              <strong class="booking-ticket__value" data-booking-success-date></strong>
+            </div>
+            <div class="booking-ticket__row">
+              <span class="booking-ticket__label">Время</span>
+              <strong class="booking-ticket__value" data-booking-success-time></strong>
+            </div>
+          </div>
+          <p class="booking-success__note">Демонстрационный прототип: запись не отправлена в клинику.</p>
+          <button class="btn btn--submit" type="button" data-close>Готово</button>
         </div>
       </div>
     </div>
@@ -647,7 +720,7 @@
     </div>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
   <script src="doctor.js"></script>
   <script src="fixed-menu.js"></script>
 </body>
